@@ -1,0 +1,108 @@
+{
+  "title": "Projects",
+  "new": "New project",
+  "noTeamToCreate": "You need a team to create projects. Ask an admin to add you to one.",
+  "admin": {
+    "title": "Projects",
+    "description": "All projects and their teams. Belonging to one of a project's teams is required to view its items.",
+    "empty": "No projects yet",
+    "noTeams": "No teams",
+    "editTitle": "Edit access to {{name}}"
+  },
+  "create": "Create project",
+  "editTitle": "Edit project",
+  "editProject": "Edit project {{name}}",
+  "openProject": "Open project {{name}}",
+  "updated": "Updated {{date}}",
+  "partialSave": {
+    "fields": "Project fields were saved, but access was not saved. Review the error and retry Save changes to save access.",
+    "upload": "The image was uploaded to Assets, but the project changes were not saved. Review the error and retry Save changes."
+  },
+  "includeChildren": "Include child projects",
+  "includeChildrenNames": "<label>{{label}}</label> (<children/>)",
+  "childOf": "Part of {{name}}",
+  "backToList": "Back to projects",
+  "access": {
+    "title": "Access",
+    "edit": "Edit access"
+  },
+  "deleteProject": "Delete project",
+  "deletePreviewLoading": "Checking the project's assets…",
+  "deletePreviewUnavailable": "Nothing was deleted. Check the project's assets again to continue.",
+  "deleteNoAssets": "The project and its tasks, notes and properties are deleted. It has no assets. Any child projects become independent projects. This cannot be undone.",
+  "deleteWithAssets_one": "The project and its tasks, notes and properties are deleted, and any child projects become independent projects. Choose what happens to its asset. This cannot be undone.",
+  "deleteWithAssets_other": "The project and its tasks, notes and properties are deleted, and any child projects become independent projects. Choose what happens to its {{count}} assets. This cannot be undone.",
+  "freeAssets": "Free assets ({{count}})",
+  "taskLinkedAssets": "Task-linked assets ({{count}})",
+  "deleteAssetsAction": "Delete the assets too",
+  "reassignAssetsAction": "Reassign assets to another project",
+  "reassignDescription": "Checked assets move to the destination project. Unchecked assets are deleted with the project, together with their stored files.",
+  "reassignDestination": "Destination project",
+  "noWritableDestination": "There is no other project you can edit.",
+  "reassignTaskLinkedWarning": "Unchecked task-linked assets are deleted too. Checked ones are removed from their tasks, then transferred.",
+  "reassignPermissionsWarning": "Transferred assets inherit the destination project's permissions; their own access settings are replaced.",
+  "selectAll": "Select all",
+  "deselectAll": "Deselect all",
+  "selectAllFree": "Select all free assets",
+  "deselectAllFree": "Deselect all free assets",
+  "selectAllTaskLinked": "Select all task-linked assets",
+  "deselectAllTaskLinked": "Deselect all task-linked assets",
+  "reassignNoDestination": "Choose a destination project.",
+  "reassignSummaryDestination": "Destination: {{project}}",
+  "transferCount_one": "{{count}} asset is transferred",
+  "transferCount_other": "{{count}} assets are transferred",
+  "deleteCount_one": "{{count}} asset is deleted",
+  "deleteCount_other": "{{count}} assets are deleted",
+  "reassignAction": "Reassign and delete project",
+  "reassignBack": "Back",
+  "empty": "No projects yet",
+  "emptyFiltered": "No projects match these filters",
+  "fields": {
+    "name": "Name",
+    "description": "Description",
+    "status": "Status",
+    "parent": "Parent project",
+    "updatedAt": "Updated"
+  },
+  "filters": {
+    "search": "Search projects",
+    "status": "Filter by status",
+    "allStatuses": "All statuses"
+  },
+  "status": {
+    "planned": "Planned",
+    "active": "Active",
+    "on_hold": "On hold",
+    "done": "Done",
+    "archived": "Archived"
+  },
+  "levels": {
+    "read": "Read only",
+    "write": "Can edit"
+  },
+  "myLevel": "Your access",
+  "form": {
+    "noParent": "None"
+  },
+  "tabs": {
+    "properties": "Properties",
+    "assets": "Assets",
+    "notes": "Notes",
+    "tasks": "Tasks"
+  },
+  "tabsNotice": "This section is not available yet.",
+  "cover": {
+    "title": "Cover",
+    "pending": "Selected: {{name}}. Uploads when you save changes.",
+    "alt": "Cover of {{name}}",
+    "none": "No cover",
+    "set": "Set cover",
+    "choose": "Choose an image",
+    "noEligible": "No eligible images. Add a project-visible PNG, JPEG, GIF, WebP or SVG file in Assets.",
+    "upload": "Upload cover",
+    "remove": "Remove cover"
+  },
+  "emptyDescription": "Create the first one.",
+  "notFound": "Project not found",
+  "deleteProjectTitle": "Delete {{name}}?"
+}

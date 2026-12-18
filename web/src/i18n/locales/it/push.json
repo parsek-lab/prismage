@@ -1,0 +1,112 @@
+{
+  "menu": "Notifiche",
+  "enableHeader": "Attiva le notifiche push",
+  "title": "Impostazioni delle notifiche",
+  "description": "Scegli quali eventi ricevere qui e su ogni dispositivo registrato. La campanella delle notifiche in-app continua a funzionare anche con le notifiche push disattivate.",
+  "account": {
+    "title": "Notifiche push",
+    "label": "Notifiche push",
+    "description": "Questa scelta vale per l'intero account ed è condivisa da tutti i dispositivi registrati. Salvarla non richiede mai il permesso del browser.",
+    "help": "Attivare questa opzione consente l'invio delle notifiche push. Non registra da sola questo dispositivo.",
+    "noDevice": "Le notifiche push sono attive per il tuo account, ma nessun dispositivo è ancora registrato. Attiva le notifiche su questo dispositivo qui sotto."
+  },
+  "types": {
+    "title": "Tipi di notifica",
+    "description": "Scelte valide per l'intero account, applicate a ogni dispositivo registrato.",
+    "legend": "Tipi di notifica",
+    "task_assigned": {
+      "label": "Attività assegnata a me",
+      "description": "Qualcuno ti assegna un'attività."
+    },
+    "project_shared": {
+      "label": "Progetto condiviso con me",
+      "description": "Ottieni l'accesso a un progetto o cambia il tuo livello di accesso."
+    },
+    "note_mentioned": {
+      "label": "Menzionato in una nota",
+      "description": "Qualcuno ti menziona in una nota."
+    },
+    "task_mentioned": {
+      "label": "Menzionato in un'attività",
+      "description": "Qualcuno ti menziona nella descrizione di un'attività."
+    },
+    "task_note_added": {
+      "label": "Nuove note nelle attività seguite",
+      "description": "Qualcuno aggiunge una nota a un'attività a cui sei iscritto. L'invio push è disattivato per impostazione predefinita."
+    },
+    "task_status_changed": {
+      "label": "Cambio di stato delle attività",
+      "description": "Un'attività a cui sei iscritto cambia stato."
+    }
+  },
+  "device": {
+    "title": "Questo dispositivo",
+    "chromeOnly": "Al momento le notifiche push sono supportate solo su Google Chrome.",
+    "description": "La registrazione vale per questo profilo del browser o per l'installazione dalla schermata Home e per la sessione di accesso corrente.",
+    "lockScreen": "Le notifiche di sistema e sulla schermata di blocco mostrano \"Prismage\" e il tipo di evento quando disponibile, mai nomi, titoli o contenuti di attività, note o progetti.",
+    "unsupportedTitle": "Notifiche non disponibili qui",
+    "unsupported": "Questo browser non supporta il Web Push. Puoi continuare a usare le notifiche in-app.",
+    "insecure": "Le notifiche richiedono una connessione HTTPS sicura. Apri Prismage in HTTPS per attivarle.",
+    "install": "Su iPhone e iPad aggiungi Prismage alla schermata Home (Condividi, poi Aggiungi alla schermata Home) e aprilo da lì. Il Web Push richiede iOS o iPadOS 16.4 o successivo.",
+    "deniedTitle": "Il permesso del browser è bloccato",
+    "deniedHelp": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del browser o del sistema per questo sito, poi ricarica la pagina. Prismage non te lo chiederà di nuovo da solo.",
+    "notEnrolled": "Questo dispositivo non è registrato.",
+    "grantedNotEnrolled": "Il permesso del browser è concesso, ma questo dispositivo non è ancora registrato sul server. La registrazione riesce solo dopo il salvataggio sul server.",
+    "active": "Questo dispositivo è registrato.",
+    "enable": "Attiva su questo dispositivo",
+    "enabling": "Attivazione…",
+    "disable": "Disattiva su questo dispositivo",
+    "permissionHint": "Il browser chiede il permesso solo dopo che premi il pulsante.",
+    "workerFailed": "Non è stato possibile preparare il servizio di notifica. Ricarica la pagina per riprovare.",
+    "stale": "Questo dispositivo non è più registrato. Attivalo di nuovo se vuoi ricevere notifiche qui.",
+    "missingSubscription": "Questa sessione ha già un dispositivo registrato, ma questo browser non ha una sottoscrizione. Attivala di nuovo per ripristinare le notifiche qui."
+  },
+  "devices": {
+    "title": "Dispositivi registrati",
+    "description": "I dispositivi restano registrati finché la loro sessione di accesso è valida, fino a 30 giorni dall'ultimo controllo. Le altre sessioni sono elencate qui e possono essere rimosse una alla volta.",
+    "empty": "Nessun dispositivo registrato.",
+    "unnamed": "Dispositivo senza nome",
+    "current": "Questo dispositivo",
+    "lastConfirmed": "Ultimo controllo {{date}}",
+    "revoke": "Rimuovi",
+    "revokeFor": "Rimuovi il dispositivo {{name}}",
+    "columns": {
+      "device": "Dispositivo",
+      "state": "Stato",
+      "lastConfirmed": "Ultimo controllo",
+      "actions": "Azioni"
+    },
+    "states": {
+      "active": "Attivo",
+      "revoked": "Revocato",
+      "expired": "Scaduto"
+    }
+  },
+  "server": {
+    "disabled": "L'invio delle notifiche push non è attivo su questo server.",
+    "configuration": "L'invio delle notifiche push non è configurato su questo server.",
+    "scheduler_unverified": "L'invio delle notifiche push non è ancora stato eseguito su questo server.",
+    "scheduler_stale": "L'invio delle notifiche push non è stato eseguito di recente su questo server.",
+    "pauseNote": "Puoi comunque cambiare i tipi di notifica e disattivare le notifiche push."
+  },
+  "errors": {
+    "browser": {
+      "worker": "Il worker delle notifiche non è diventato attivo ({{code}}). Ricarica la pagina e riprova.",
+      "permission": "Il browser non ha completato l'autorizzazione delle notifiche ({{code}}). Controlla i permessi delle notifiche per questo sito.",
+      "subscription": "Il browser non ha creato la sottoscrizione push ({{code}}), prima di contattare Prismage. Controlla il supporto del browser e se rete, VPN o criteri del browser bloccano i servizi push.",
+      "payload": "Il browser ha restituito una sottoscrizione push non valida ({{code}}). Nessun dispositivo è stato registrato. Ricarica la pagina e riprova."
+    },
+    "conflict": "Le impostazioni delle notifiche sono cambiate in un'altra scheda o su un altro dispositivo. Controlla i valori attuali e riprova."
+  },
+  "worker": {
+    "title": "Prismage",
+    "body": "È disponibile una nuova attività",
+    "events": {
+      "task_assigned": "Attività assegnata a te",
+      "project_shared": "Progetto condiviso con te",
+      "note_mentioned": "Menzione in una nota",
+      "task_mentioned": "Menzione in un'attività",
+      "task_status_changed": "Stato di un'attività seguita modificato"
+    }
+  }
+}

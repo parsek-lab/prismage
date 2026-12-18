@@ -1,0 +1,22 @@
+{
+  "menu": "Novità",
+  "title": "Novità",
+  "description": "Cosa è cambiato in Prismage, settimana per settimana. Le voci sono in inglese.",
+  "weekTitle": "{{range}} ({{week}})",
+  "type": {
+    "feat": "Nuovo",
+    "fix": "Correzione"
+  },
+  "areas": {
+    "tasks": "Task",
+    "dashboard": "Dashboard e notifiche",
+    "projects": "Progetti",
+    "assets": "Asset",
+    "properties": "Proprietà",
+    "general": "Generale",
+    "admin": "Amministrazione",
+    "cli": "CLI"
+  },
+  "alert": "Novità in Prismage",
+  "dismiss": "Chiudi l'avviso delle novità"
+}

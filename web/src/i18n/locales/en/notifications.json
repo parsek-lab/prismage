@@ -1,0 +1,31 @@
+{
+  "title_one": "{{count}} unread notification",
+  "title_other": "{{count}} unread notifications",
+  "empty": "No notifications.",
+  "markAllRead": "Mark all as read",
+  "someone": "Someone",
+  "unread": "Unread notification",
+  "resolved": "Opened notification",
+  "types": {
+    "task_status_changed": "{{actor}} changed {{title}} from {{oldStatus}} to {{newStatus}}",
+    "task_assigned": "{{actor}} assigned you {{title}}",
+    "project_shared": "{{actor}} shared {{project}} with you (current access: {{level}})",
+    "note_mentioned": "{{actor}} mentioned you in a note in {{project}}",
+    "task_mentioned": "{{actor}} mentioned you in {{title}}",
+    "task_note_added": "{{actor}} added a note in {{project}}",
+    "task_note_added_task": "{{actor}} added a note to {{title}} in {{project}}"
+  },
+  "deepLink": {
+    "missing": "This notification is no longer available."
+  },
+  "source": "From {{name}}",
+  "typesRich": {
+    "task_assigned": "Assigned you <task>{{title}}</task>",
+    "task_status_changed": "<task>{{title}}</task> changed from {{oldStatus}} to {{newStatus}}",
+    "task_mentioned": "You were mentioned in <task>{{title}}</task>",
+    "note_mentioned": "You were mentioned in a <note>note</note>",
+    "task_note_added": "A <note>note</note> was added",
+    "task_note_added_task": "A <note>note</note> was added to <task>{{title}}</task>",
+    "project_shared": "<project><strong>{{project}}</strong></project> was shared with you (current access: {{level}})"
+  }
+}

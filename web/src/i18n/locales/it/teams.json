@@ -1,0 +1,29 @@
+{
+  "title": "Team",
+  "description": "I team danno ai loro membri accesso ai progetti. Ogni utente, admin compresi, ha bisogno di un team per vedere un progetto. Ogni utente ha anche un team privato che non può essere rinominato né eliminato.",
+  "access": "Accesso",
+  "levelFor": "Accesso per {{name}}",
+  "levels": {
+    "read": "Sola lettura",
+    "write": "Può modificare"
+  },
+  "projectNeedsTeam": "Seleziona almeno un team.",
+  "projectNeedsOwnTeam": "Seleziona almeno uno dei tuoi team, altrimenti perderai l'accesso al progetto.",
+  "new": "Nuovo team",
+  "create": "Crea team",
+  "name": "Nome",
+  "members": "Membri",
+  "private": "Privato",
+  "privateTeam": "Team privato",
+  "privateTeamOwned": "Team di {{owner}} (privato)",
+  "noMembers": "Nessun membro",
+  "empty": "Ancora nessun team",
+  "rename": "Rinomina",
+  "renameTitle": "Rinomina {{name}}",
+  "editMembers": "Modifica membri",
+  "membersTitle": "Membri di {{name}}",
+  "membersChanged": "Un altro admin ha modificato i membri di questo team mentre lo stavi modificando. L'elenco ora mostra i membri attuali: controllalo e salva di nuovo.",
+  "deleteTitle": "Eliminare {{name}}?",
+  "deleteDescription": "Un team usato da un progetto non può essere eliminato. Rimuovilo prima dai suoi progetti.",
+  "deleteAction": "Elimina team"
+}

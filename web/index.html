@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#f8fafd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#051125" media="(prefers-color-scheme: dark)" />
+    <title>Prismage</title>
+    <!-- Applies the persisted theme before the first paint. Keep in sync with
+         web/src/features/theme/theme-script.ts (checked by theme.test.tsx). -->
+    <script id="theme-init">
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('prismage-theme'); } catch (error) { stored = null; }
+  var theme = stored === 'light' || stored === 'dark' || stored === 'sgajo' || stored === 'system' ? stored : 'system';
+  var prefersLight = false;
+  try { prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches === true; } catch (error) { prefersLight = false; }
+  var resolved = theme === 'light' ? 'light' : theme === 'dark' || theme === 'sgajo' ? 'dark' : prefersLight ? 'light' : 'dark';
+  var root = document.documentElement;
+  if (resolved === 'dark') { root.classList.add('dark'); } else { root.classList.remove('dark'); }
+  if (theme === 'sgajo') { root.dataset.theme = 'sgajo'; } else { delete root.dataset.theme; }
+  root.style.colorScheme = resolved;
+})();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

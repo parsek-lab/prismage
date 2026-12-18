@@ -1,0 +1,17 @@
+# Upload only source, not local worktrees, credentials or generated artifacts.
+.git
+.vercel
+.worktrees
+.pi
+.env*
+**/.env*
+node_modules
+**/node_modules
+dist
+**/dist
+web/public/cli
+coverage
+**/coverage
+playwright-report
+test-results
+.DS_Store

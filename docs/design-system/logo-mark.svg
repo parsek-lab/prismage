@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Prismage</title>
+  <defs>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="6" y1="12" x2="44" y2="50">
+      <stop offset="0" stop-color="#01d6fd"/><stop offset=".45" stop-color="#3c7bfa"/>
+      <stop offset=".72" stop-color="#894cfb"/><stop offset="1" stop-color="#cd42f9"/>
+    </linearGradient>
+  </defs>
+  <!-- Simplified for small sizes: no glow, thicker strokes, fewer inner lines. -->
+  <rect width="64" height="64" fill="#041329"/>
+  <path d="M4 36H30" stroke="#05ffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 35L58 13V18.5L31 36Z" fill="#ffbb08"/>
+  <path d="M30 35.5L60 23.5V29L31 36Z" fill="#06fc83"/>
+  <path d="M30.5 35.8L61 34V39.5L30.5 36.6Z" fill="#02e9f8"/>
+  <path d="M30 36L60 44.5V50L31 36.6Z" fill="#3590fb"/>
+  <path d="M30 36.4L57 55V60.5L30 37Z" fill="#c65cf3"/>
+  <path d="M24 11L7 49H45Z" fill="none" stroke="url(#edge)" stroke-width="4" stroke-linejoin="round"/>
+</svg>

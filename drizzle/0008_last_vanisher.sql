@@ -1,0 +1,2 @@
+ALTER TABLE "projects" ADD COLUMN "cover_link_id" uuid;--> statement-breakpoint
+ALTER TABLE "projects" ADD CONSTRAINT "projects_cover_link_id_project_assets_id_fk" FOREIGN KEY ("cover_link_id") REFERENCES "public"."project_assets"("id") ON DELETE set null ON UPDATE no action;

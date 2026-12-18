@@ -1,0 +1,35 @@
+{
+  "title": "Properties",
+  "new": "New property",
+  "create": "Add property",
+  "edit": "Edit",
+  "editProperty": "Edit {{key}}",
+  "copyValue": "Copy value of {{key}}",
+  "delete": "Delete",
+  "empty": "No properties yet",
+  "emptyFiltered": "No properties match the filters",
+  "fields": {
+    "key": "Key",
+    "value": "Value",
+    "tags": "Tags"
+  },
+  "tagFilter": "Filter by tag",
+  "allTags": "All",
+  "values_one": "{{count}} value",
+  "values_other": "{{count}} values",
+  "tagPlaceholder": "Add a tag",
+  "addTag": "Add",
+  "removeTag": "Remove tag {{tag}}",
+  "suggestedKeys": "Keys in use",
+  "suggestedTags": "Tags in use",
+  "confirmDelete": "This value is removed from the project.",
+  "form": {
+    "edit": "Edit property"
+  },
+  "emptyDescription": "Add the first one.",
+  "confirmDeleteTitle": "Delete {{key}}?",
+  "deleteAction": "Delete property",
+  "filters": {
+    "search": "Search keys and values"
+  }
+}

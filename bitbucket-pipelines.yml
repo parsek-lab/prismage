@@ -1,0 +1,28 @@
+image: node:22
+
+definitions:
+  caches:
+    npm: ~/.npm
+  services:
+    postgres:
+      image: postgres:16
+      variables:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+        POSTGRES_DB: prismage_test
+
+pipelines:
+  default:
+    - step:
+        name: typecheck, lint, test, build
+        caches:
+          - npm
+        services:
+          - postgres
+        script:
+          - npm ci
+          - export DATABASE_URL_TEST=postgres://postgres:postgres@127.0.0.1:5432/prismage_test
+          - npm run typecheck
+          - npm run lint
+          - npm test
+          - npm run build

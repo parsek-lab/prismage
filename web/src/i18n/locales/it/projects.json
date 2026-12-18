@@ -1,0 +1,111 @@
+{
+  "title": "Progetti",
+  "new": "Nuovo progetto",
+  "noTeamToCreate": "Ti serve un team per creare progetti. Chiedi a un admin di aggiungerti a uno.",
+  "admin": {
+    "title": "Progetti",
+    "description": "Tutti i progetti e i loro team. Per vedere gli elementi di un progetto bisogna appartenere a uno dei suoi team.",
+    "empty": "Ancora nessun progetto",
+    "noTeams": "Nessun team",
+    "editTitle": "Modifica l'accesso a {{name}}"
+  },
+  "create": "Crea progetto",
+  "editTitle": "Modifica progetto",
+  "editProject": "Modifica il progetto {{name}}",
+  "openProject": "Apri il progetto {{name}}",
+  "updated": "Aggiornato {{date}}",
+  "partialSave": {
+    "fields": "I campi del progetto sono stati salvati, ma l'accesso no. Controlla l'errore e riprova con Salva modifiche per salvare l'accesso.",
+    "upload": "L'immagine è stata caricata in Risorse, ma le modifiche al progetto non sono state salvate. Controlla l'errore e riprova con Salva modifiche."
+  },
+  "includeChildren": "Includi i sottoprogetti",
+  "includeChildrenNames": "<label>{{label}}</label> (<children/>)",
+  "childOf": "Parte di {{name}}",
+  "backToList": "Torna ai progetti",
+  "access": {
+    "title": "Accesso",
+    "edit": "Modifica accesso"
+  },
+  "deleteProject": "Elimina progetto",
+  "deletePreviewLoading": "Controllo delle risorse del progetto…",
+  "deletePreviewUnavailable": "Non è stato eliminato nulla. Controlla di nuovo le risorse del progetto per continuare.",
+  "deleteNoAssets": "Il progetto e le sue attività, note e proprietà vengono eliminati. Non ha risorse. Gli eventuali sottoprogetti diventano progetti indipendenti. L'operazione non può essere annullata.",
+  "deleteWithAssets_one": "Il progetto e le sue attività, note e proprietà vengono eliminati e gli eventuali sottoprogetti diventano progetti indipendenti. Scegli cosa fare della sua risorsa. L'operazione non può essere annullata.",
+  "deleteWithAssets_many": "Il progetto e le sue attività, note e proprietà vengono eliminati e gli eventuali sottoprogetti diventano progetti indipendenti. Scegli cosa fare delle sue {{count}} risorse. L'operazione non può essere annullata.",
+  "deleteWithAssets_other": "Il progetto e le sue attività, note e proprietà vengono eliminati e gli eventuali sottoprogetti diventano progetti indipendenti. Scegli cosa fare delle sue {{count}} risorse. L'operazione non può essere annullata.",
+  "freeAssets": "Risorse libere ({{count}})",
+  "taskLinkedAssets": "Risorse collegate ad attività ({{count}})",
+  "deleteAssetsAction": "Elimina anche le risorse",
+  "reassignAssetsAction": "Riassegna le risorse a un altro progetto",
+  "reassignDescription": "Le risorse selezionate passano al progetto di destinazione. Quelle non selezionate vengono eliminate con il progetto, insieme ai file archiviati.",
+  "reassignDestination": "Progetto di destinazione",
+  "noWritableDestination": "Non c'è un altro progetto che puoi modificare.",
+  "reassignTaskLinkedWarning": "Anche le risorse collegate ad attività non selezionate vengono eliminate. Quelle selezionate vengono rimosse dalle loro attività e poi trasferite.",
+  "reassignPermissionsWarning": "Le risorse trasferite ereditano i permessi del progetto di destinazione; le loro impostazioni di accesso vengono sostituite.",
+  "selectAll": "Seleziona tutte",
+  "deselectAll": "Deseleziona tutte",
+  "selectAllFree": "Seleziona tutte le risorse libere",
+  "deselectAllFree": "Deseleziona tutte le risorse libere",
+  "selectAllTaskLinked": "Seleziona tutte le risorse collegate ad attività",
+  "deselectAllTaskLinked": "Deseleziona tutte le risorse collegate ad attività",
+  "reassignNoDestination": "Scegli un progetto di destinazione.",
+  "reassignSummaryDestination": "Destinazione: {{project}}",
+  "transferCount_one": "{{count}} risorsa viene trasferita",
+  "transferCount_many": "{{count}} risorse vengono trasferite",
+  "transferCount_other": "{{count}} risorse vengono trasferite",
+  "deleteCount_one": "{{count}} risorsa viene eliminata",
+  "deleteCount_many": "{{count}} risorse vengono eliminate",
+  "deleteCount_other": "{{count}} risorse vengono eliminate",
+  "reassignAction": "Riassegna ed elimina il progetto",
+  "reassignBack": "Indietro",
+  "empty": "Ancora nessun progetto",
+  "emptyFiltered": "Nessun progetto corrisponde a questi filtri",
+  "fields": {
+    "name": "Nome",
+    "description": "Descrizione",
+    "status": "Stato",
+    "parent": "Progetto padre",
+    "updatedAt": "Aggiornato"
+  },
+  "filters": {
+    "search": "Cerca progetti",
+    "status": "Filtra per stato",
+    "allStatuses": "Tutti gli stati"
+  },
+  "status": {
+    "planned": "Pianificato",
+    "active": "Attivo",
+    "on_hold": "In pausa",
+    "done": "Completato",
+    "archived": "Archiviato"
+  },
+  "levels": {
+    "read": "Sola lettura",
+    "write": "Può modificare"
+  },
+  "myLevel": "Il tuo accesso",
+  "form": {
+    "noParent": "Nessuno"
+  },
+  "tabs": {
+    "properties": "Proprietà",
+    "assets": "Risorse",
+    "notes": "Note",
+    "tasks": "Attività"
+  },
+  "tabsNotice": "Questa sezione non è ancora disponibile.",
+  "cover": {
+    "title": "Copertina",
+    "pending": "Selezionato: {{name}}. Verrà caricato al salvataggio delle modifiche.",
+    "alt": "Copertina di {{name}}",
+    "none": "Nessuna copertina",
+    "set": "Imposta copertina",
+    "choose": "Scegli un'immagine",
+    "noEligible": "Nessuna immagine idonea. Aggiungi in Risorse un file PNG, JPEG, GIF, WebP o SVG visibile al progetto.",
+    "upload": "Carica copertina",
+    "remove": "Rimuovi copertina"
+  },
+  "emptyDescription": "Crea il primo.",
+  "notFound": "Progetto non trovato",
+  "deleteProjectTitle": "Eliminare {{name}}?"
+}

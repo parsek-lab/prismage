@@ -1,0 +1,6 @@
+# Encrypted properties
+
+- `properties keygen --file <new-key-path>` and `properties key-export --encryption-key <key-path> --file <new-recovery-path>` run offline, create private files and never overwrite or print the key. The recovery export is an identical secret-key copy: keep it separately/offline and use it directly as `--encryption-key` after key loss. Loss of every copy is permanent.
+- Write: `properties create <project-id> --key <name> --encrypt --encryption-key <key-path> --value-file <utf8-path>`; `properties update <property-id> --encrypt --encryption-key <key-path> --value-file <utf8-path>`. Never use `--value` for secrets or put secrets in arguments, notes or transcripts. Encrypted values allow at most 2898 bytes; names/tags stay readable; encrypted-to-plaintext updates are rejected.
+- Read: `properties show <property-id>` / `properties list <project-id>` return ciphertext. Add `--decrypt --encryption-key <path>` only when the user explicitly authorizes reading plaintext: output then contains the secret. Wrong keys or mixed-key lists fail as a whole; use show or narrow filters. `--q` cannot search encrypted content.
+- Sharing a key grants decryption of every value it protects; removing a member cannot revoke downloaded material. Never upload a key or recovery file to Prismage.

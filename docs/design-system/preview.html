@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prismage Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+<style>
+/* ---- Proposed tokens (same values as tokens.css) ---- */
+:root, .theme-light {
+    --background: oklch(0.985 0.004 258);
+    --foreground: oklch(0.21 0.045 262);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.21 0.045 262);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.21 0.045 262);
+    --primary: oklch(0.46 0.22 278);
+    --primary-foreground: oklch(0.985 0.004 258);
+    --secondary: oklch(0.955 0.012 258);
+    --secondary-foreground: oklch(0.26 0.05 262);
+    --muted: oklch(0.955 0.012 258);
+    --muted-foreground: oklch(0.5 0.03 258);
+    --accent: oklch(0.95 0.03 215);
+    --accent-foreground: oklch(0.26 0.05 250);
+    --destructive: oklch(0.53 0.2 25);
+    --border: oklch(0.91 0.012 258);
+    --input: oklch(0.65 0.025 258);
+    --ring: oklch(0.58 0.18 255);
+    --chart-1: oklch(0.67 0.15 62);
+    --chart-2: oklch(0.64 0.16 152);
+    --chart-3: oklch(0.62 0.105 212);
+    --chart-4: oklch(0.56 0.2 258);
+    --chart-5: oklch(0.56 0.24 308);
+    --sidebar: oklch(0.97 0.008 258);
+    --sidebar-foreground: oklch(0.21 0.045 262);
+    --sidebar-primary: oklch(0.46 0.22 278);
+    --sidebar-primary-foreground: oklch(0.985 0.004 258);
+    --sidebar-accent: oklch(0.93 0.03 215);
+    --sidebar-accent-foreground: oklch(0.26 0.05 250);
+    --sidebar-border: oklch(0.91 0.012 258);
+    --sidebar-ring: oklch(0.58 0.18 255);
+    --radius: 0;
+    /* Brand gradients (identical in both themes; usage rules in README.md) */
+    --spectrum: linear-gradient(90deg, #ffbb08, #06fc83, #02e9f8, #3590fb, #c65cf3);
+    --prism-edge: linear-gradient(135deg, #01d6fd, #3c7bfa 45%, #894cfb 75%, #cd42f9);
+    --area-dashboard: #477b80;
+    --area-projects: #706893;
+    --area-clients: #8a725b;
+    --area-tasks: #6b783f;
+    --area-admin: #906378;
+    --section-tasks: #577c9c;
+    --section-properties: #836582;
+    --section-assets: #577d68;
+    --section-notes: #9a6b51;
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.48 0.17 258);
+    --status-planned-bg: oklch(0.95 0.022 258);
+    --status-active: oklch(0.47 0.11 155);
+    --status-active-bg: oklch(0.95 0.05 155);
+    --status-on-hold: oklch(0.5 0.11 62);
+    --status-on-hold-bg: oklch(0.96 0.035 80);
+    --status-done: oklch(0.48 0.2 305);
+    --status-done-bg: oklch(0.95 0.026 305);
+    --status-archived: oklch(0.48 0.02 258);
+    --status-archived-bg: oklch(0.94 0.008 258);
+}
+
+.dark {
+    --background: oklch(0.18 0.045 258);
+    --foreground: oklch(0.96 0.01 250);
+    --card: oklch(0.22 0.045 260);
+    --card-foreground: oklch(0.96 0.01 250);
+    --popover: oklch(0.24 0.045 260);
+    --popover-foreground: oklch(0.96 0.01 250);
+    --primary: #4b8fff;
+    --primary-foreground: oklch(0.18 0.045 258);
+    --secondary: oklch(0.28 0.045 262);
+    --secondary-foreground: oklch(0.96 0.01 250);
+    --muted: oklch(0.27 0.04 262);
+    --muted-foreground: oklch(0.73 0.03 255);
+    --accent: oklch(0.3 0.06 265);
+    --accent-foreground: oklch(0.96 0.01 250);
+    --destructive: oklch(0.7 0.19 22);
+    --border: oklch(0.3 0.04 262);
+    --input: oklch(0.52 0.045 262);
+    --ring: oklch(0.75 0.14 225);
+    --chart-1: oklch(0.83 0.16 80);
+    --chart-2: oklch(0.8 0.19 152);
+    --chart-3: oklch(0.84 0.14 205);
+    --chart-4: oklch(0.68 0.17 255);
+    --chart-5: oklch(0.7 0.21 314);
+    --sidebar: oklch(0.2 0.045 259);
+    --sidebar-foreground: oklch(0.96 0.01 250);
+    --sidebar-primary: #4b8fff;
+    --sidebar-primary-foreground: oklch(0.18 0.045 258);
+    --sidebar-accent: oklch(0.3 0.06 265);
+    --sidebar-accent-foreground: oklch(0.96 0.01 250);
+    --sidebar-border: oklch(0.3 0.04 262);
+    --sidebar-ring: oklch(0.75 0.14 225);
+    --area-dashboard: #7dabad;
+    --area-projects: #a59ac2;
+    --area-clients: #baa18a;
+    --area-tasks: #a2ad76;
+    --area-admin: #bc94a8;
+    --section-tasks: #88a6c1;
+    --section-properties: #b294b1;
+    --section-assets: #87ac96;
+    --section-notes: #c39a7e;
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.8 0.1 250);
+    --status-planned-bg: oklch(0.3 0.07 258);
+    --status-active: oklch(0.85 0.15 155);
+    --status-active-bg: oklch(0.3 0.06 160);
+    --status-on-hold: oklch(0.86 0.13 80);
+    --status-on-hold-bg: oklch(0.31 0.05 70);
+    --status-done: oklch(0.82 0.12 310);
+    --status-done-bg: oklch(0.3 0.08 305);
+    --status-archived: oklch(0.75 0.02 258);
+    --status-archived-bg: oklch(0.28 0.02 258);
+}
+.theme-sgajo {
+    --background: #2b2640;
+    --foreground: #f1edfa;
+    --card: #352f4d;
+    --card-foreground: #f1edfa;
+    --popover: #3b3558;
+    --popover-foreground: #f1edfa;
+    --primary: #2fd0e6;
+    --primary-foreground: #1a1530;
+    --secondary: #40395f;
+    --secondary-foreground: #f1edfa;
+    --muted: #38324f;
+    --muted-foreground: #bdb5d6;
+    --accent: #463f6d;
+    --accent-foreground: #ffdc6b;
+    --destructive: #ff8a9c;
+    --border: #4d4575;
+    --input: #8076ae;
+    --ring: #5fdcee;
+    --chart-1: #ffd23f;
+    --chart-2: #5fe0a0;
+    --chart-3: #3cd6ec;
+    --chart-4: #7a9cff;
+    --chart-5: #c58cf5;
+    --sidebar: #322c49;
+    --sidebar-foreground: #f1edfa;
+    --sidebar-primary: #2fd0e6;
+    --sidebar-primary-foreground: #1a1530;
+    --sidebar-accent: #463f6d;
+    --sidebar-accent-foreground: #ffdc6b;
+    --sidebar-border: #4d4575;
+    --sidebar-ring: #5fdcee;
+    --area-dashboard: #6fc9d6;
+    --area-projects: #b09cf0;
+    --area-clients: #d2ac7c;
+    --area-tasks: #9cc05c;
+    --area-admin: #e68fb5;
+    --section-tasks: #74a6ee;
+    --section-properties: #c487dc;
+    --section-assets: #5ec394;
+    --section-notes: #f0a06a;
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.8 0.1 250);
+    --status-planned-bg: oklch(0.3 0.07 258);
+    --status-active: oklch(0.85 0.15 155);
+    --status-active-bg: oklch(0.3 0.06 160);
+    --status-on-hold: #ffd23f;
+    --status-on-hold-bg: oklch(0.31 0.05 70);
+    --status-done: oklch(0.82 0.12 310);
+    --status-done-bg: oklch(0.3 0.08 305);
+    --status-archived: oklch(0.78 0.03 300);
+    --status-archived-bg: oklch(0.3 0.03 300);
+}
+
+
+/* ---- Page ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 20px;
+  background: var(--background); color: var(--foreground);
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .wrap { padding: 0 24px; } }
+section { padding: 40px 0; border-top: 1px solid var(--border); }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 24px; line-height: 32px; font-weight: 600; margin-bottom: 4px; }
+h3 { font-size: 16px; line-height: 24px; font-weight: 600; }
+p { margin: 0; }
+.lead { color: var(--muted-foreground); margin-bottom: 24px; max-width: 70ch; }
+.hero { padding: 40px 0 32px; display: grid; gap: 24px; align-items: center; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.hero h1 { font-size: 36px; line-height: 40px; font-weight: 600; }
+.hero p { color: var(--muted-foreground); margin-top: 8px; }
+.logo-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.logo-row svg { display: block; }
+.logo-big { width: 100%; max-width: 440px; height: auto; }
+.on-light { background: #f8fafd; padding: 16px; border-radius: 0; }
+
+/* swatches */
+.swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+.sw { border-radius: 0; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.sw i { display: block; height: 56px; }
+.sw div { padding: 8px 10px; font-size: 12px; line-height: 16px; }
+.sw b { display: block; font-weight: 500; color: var(--card-foreground); }
+.sw span { color: var(--muted-foreground); }
+.grad { height: 40px; border-radius: 0; margin-top: 12px; }
+
+/* themes side by side */
+.themes { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+.theme { background: var(--background); color: var(--foreground); border-radius: 0; border: 1px solid var(--border); overflow: hidden; min-width: 0; }
+.theme > .body { padding: 16px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.theme-label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground); margin-bottom: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tok { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); }
+.tok div { border-radius: 0; padding: 8px; font-size: 11px; line-height: 14px; min-height: 52px; border: 1px solid var(--border); overflow-wrap: anywhere; }
+
+/* app header */
+.app-header { background: var(--card); border-bottom: 1px solid var(--border); }
+.app-header .in { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; }
+.nav { display: flex; gap: 2px; min-width: 0; overflow: hidden; }
+.nav a { color: var(--muted-foreground); text-decoration: none; padding: 4px 8px; border-radius: 0; white-space: nowrap; }
+.nav a:hover { color: var(--foreground); }
+.nav a { border-bottom: 2px solid transparent; }
+.nav a[aria-current] { border-bottom-color: var(--area-projects); color: var(--foreground); }
+.project-header { border-top: 2px solid var(--area-projects); padding: 12px; background: color-mix(in srgb, var(--area-projects) var(--tint), var(--background)); }
+.project-tabs { display: flex; gap: 8px; padding: 12px 0; }
+.project-tabs button { font: inherit; background: transparent; color: var(--foreground); border: 0; border-bottom: 2px solid transparent; padding: 4px; }
+.project-tabs button[aria-selected=true] { border-bottom-color: var(--section-tasks); background: color-mix(in srgb, var(--section-tasks) var(--tint-active), var(--background)); }
+.project-panel { border-left: 2px solid var(--section-tasks); padding: 12px; background: color-mix(in srgb, var(--section-tasks) var(--tint), var(--background)); }
+.theme-dark .btn-default:hover, .theme-sgajo .btn-default:hover { background: color-mix(in srgb, var(--primary) 90%, var(--background)); }
+.app-header .end { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--secondary); color: var(--secondary-foreground); display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+@media (max-width: 420px) { .nav a:not([aria-current]) { display: none; } }
+
+/* icons (lucide) */
+.i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* buttons */
+.btn { font: inherit; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 0; border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color .15s; }
+.btn:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.btn-default { background: var(--primary); color: var(--primary-foreground); }
+.btn-default:hover { background: color-mix(in srgb, var(--primary) 80%, var(--background)); }
+.btn-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.btn-outline { background: var(--background); color: var(--foreground); border-color: var(--border); }
+.theme-dark .btn-outline { border-color: var(--input); background: color-mix(in srgb, var(--input) 30%, var(--background)); }
+.btn-outline:hover, .btn-ghost:hover { background: var(--muted); }
+.btn-ghost { background: transparent; color: var(--foreground); }
+.btn-destructive { background: color-mix(in srgb, var(--destructive) 10%, var(--background)); color: var(--destructive); }
+.theme-sgajo .btn-destructive, .theme-sgajo .badge-destructive { background: color-mix(in srgb, var(--destructive) 10%, var(--card)); }
+.theme-dark .btn-destructive { background: color-mix(in srgb, var(--destructive) 20%, var(--background)); }
+.btn-link { background: none; color: var(--primary); padding: 0 4px; text-underline-offset: 4px; }
+.btn-link:hover { text-decoration: underline; }
+.btn-icon { width: 32px; padding: 0; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* form */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-weight: 500; }
+.input, .select { font: inherit; height: 32px; width: 100%; padding: 0 10px; border-radius: 0; border: 1px solid var(--input); background: transparent; color: var(--foreground); outline: none; }
+.theme-dark .input, .theme-dark .select { background: color-mix(in srgb, var(--input) 30%, var(--background)); }
+.input::placeholder { color: var(--muted-foreground); }
+.input:focus-visible, .select:focus-visible, .input.focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.input[aria-invalid] { border-color: var(--destructive); box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 20%, transparent); }
+.hint { font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.err { font-size: 12px; line-height: 16px; color: var(--destructive); }
+.select-wrap { position: relative; }
+.select { appearance: none; padding-right: 32px; }
+.select option { background: var(--popover); color: var(--popover-foreground); }
+.select-wrap .i { position: absolute; right: 10px; top: 8px; color: var(--muted-foreground); pointer-events: none; }
+.form-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+
+/* badges */
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 0; font-size: 12px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+.badge-default { background: var(--primary); color: var(--primary-foreground); }
+.badge-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.badge-outline { border-color: var(--border); color: var(--foreground); }
+.badge-destructive { background: color-mix(in srgb, var(--destructive) 10%, var(--background)); color: var(--destructive); }
+.theme-dark .badge-destructive { background: color-mix(in srgb, var(--destructive) 20%, var(--background)); }
+.st::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.st-planned { background: var(--status-planned-bg); color: var(--status-planned); }
+.st-active { background: var(--status-active-bg); color: var(--status-active); }
+.st-on-hold { background: var(--status-on-hold-bg); color: var(--status-on-hold); }
+.st-done { background: var(--status-done-bg); color: var(--status-done); }
+.st-archived { background: var(--status-archived-bg); color: var(--status-archived); }
+
+/* card */
+.cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.cards .card { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+.cards .cover { width: 96px; }
+.cards .cover .i { width: 20px; height: 20px; }
+.cards .content { padding: 8px 12px; }
+.card { background: var(--card); color: var(--card-foreground); border-radius: 0; border: 1px solid var(--border); overflow: hidden; min-width: 0; }
+.card .content { padding: 12px 16px 16px; display: grid; gap: 6px; }
+.card .meta { color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
+.cover { aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center; color: var(--muted-foreground); background: var(--muted); overflow: hidden; }
+.cover .i { width: 28px; height: 28px; position: relative; stroke-width: 1.5; }
+.cover-img { background: radial-gradient(120% 90% at 20% 0%, #3c7bfa 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #cd42f9 0%, transparent 55%), #041329; }
+.card:hover { background: var(--accent); }
+
+/* table */
+.table-wrap { overflow-x: auto; border-radius: 0; border: 1px solid var(--border); background: var(--card); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 500; color: var(--foreground); height: 40px; padding: 0 12px; white-space: nowrap; }
+td { padding: 8px 12px; border-top: 1px solid var(--border); white-space: nowrap; }
+tbody tr:hover { background: color-mix(in srgb, var(--muted) 50%, transparent); }
+td.muted { color: var(--muted-foreground); }
+
+/* dialog + toast */
+.stage { position: relative; border-radius: 0; overflow: hidden; padding: 24px 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--muted) 70%, var(--background)); }
+.stage::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .10); backdrop-filter: blur(2px); }
+.theme-dark .stage::before { background: rgb(0 0 0 / .45); }
+.dialog { position: relative; width: 100%; max-width: 384px; background: var(--popover); color: var(--popover-foreground); border-radius: 0; padding: 16px; display: grid; gap: 16px; border: 1px solid var(--border); }
+.dialog p { color: var(--muted-foreground); }
+.dialog .x { position: absolute; top: 8px; right: 8px; }
+.dialog .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.toast { display: flex; gap: 10px; align-items: flex-start; background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: 0; padding: 12px 14px; max-width: 360px; }
+.toast .t-ok { color: var(--status-active); margin-top: 2px; }
+.toast .t-err { color: var(--destructive); margin-top: 2px; }
+.toast small { display: block; color: var(--muted-foreground); font-size: 12px; line-height: 16px; }
+
+/* typography */
+.type-row { display: grid; gap: 4px 16px; grid-template-columns: 110px minmax(0, 1fr); align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.type-row code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; color: var(--muted-foreground); }
+.type-row div { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .type-row { grid-template-columns: minmax(0, 1fr); } }
+footer { padding: 32px 0 48px; color: var(--muted-foreground); font-size: 12px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body class="dark">
+<!-- Icon sprite (lucide paths) and logo symbols. Not display:none so gradients keep working. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="45" y1="30" x2="240" y2="196"><stop offset="0" stop-color="#01d6fd"/><stop offset=".55" stop-color="#3c7bfa"/><stop offset=".72" stop-color="#894cfb"/><stop offset="1" stop-color="#cd42f9"/></linearGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="155" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="rays"><rect width="440" height="230" fill="url(#fade)"/></mask>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="edge-m" gradientUnits="userSpaceOnUse" x1="6" y1="12" x2="44" y2="50"><stop offset="0" stop-color="#01d6fd"/><stop offset=".45" stop-color="#3c7bfa"/><stop offset=".72" stop-color="#894cfb"/><stop offset="1" stop-color="#cd42f9"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 440 230"><rect width="440" height="230" fill="#041329"/>
+  <g filter="url(#glow)">
+    <path d="M22 138H153" stroke="#05ffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 138H153" stroke="#e6ffff" stroke-width="1.5" stroke-linecap="round"/>
+    <g mask="url(#rays)">
+      <path d="M153 136L380 59V75L155 138Z" fill="#ffbb08"/>
+      <path d="M153 137L390 92V107L155 139Z" fill="#06fc83"/>
+      <path d="M154 137L398 124V139L154 139Z" fill="#02e9f8"/>
+      <path d="M155 138L390 156V171L153 139Z" fill="#3590fb"/>
+      <path d="M155 139L380 188V203L153 140Z" fill="#c65cf3"/>
+    </g>
+    <path d="M124 32L153 138L238 196" fill="none" stroke="#7fe9ff" stroke-width="1.5" stroke-opacity=".8"/>
+    <path d="M124 32L46 196H238Z" fill="none" stroke="url(#edge)" stroke-width="9" stroke-linejoin="round"/>
+  </g></symbol>
+  <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" fill="#041329"/>
+  <path d="M4 36H30" stroke="#05ffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 35L58 13V18.5L31 36Z" fill="#ffbb08"/>
+  <path d="M30 35.5L60 23.5V29L31 36Z" fill="#06fc83"/>
+  <path d="M30.5 35.8L61 34V39.5L30.5 36.6Z" fill="#02e9f8"/>
+  <path d="M30 36L60 44.5V50L31 36.6Z" fill="#3590fb"/>
+  <path d="M30 36.4L57 55V60.5L30 37Z" fill="#c65cf3"/>
+  <path d="M24 11L7 49H45Z" fill="none" stroke="url(#edge-m)" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Prismage design system</h1>
+      <p>A precise, direct work tool: square corners, flat surfaces, 1 px borders, semantic color for actions, focus and status; muted location colors as a border plus a faint background tint. The spectrum lives in the logo.</p>
+    </div>
+    <svg class="logo-big" viewBox="0 0 440 230" role="img" aria-label="Prismage logo"><use href="#logo"/></svg>
+  </header>
+
+  <section>
+    <h2>Logo</h2>
+    <p class="lead">logo.svg (horizontal) and logo-mark.svg (square, favicon/avatar). Both sit on their own square navy tile, so they read on light and dark backgrounds.</p>
+    <div class="logo-row">
+      <svg width="220" height="115" viewBox="0 0 440 230" role="img" aria-label="Logo on dark"><use href="#logo"/></svg>
+      <div class="on-light logo-row">
+        <svg width="220" height="115" viewBox="0 0 440 230" role="img" aria-label="Logo on light"><use href="#logo"/></svg>
+        <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Mark 64px"><use href="#mark"/></svg>
+        <svg width="32" height="32" viewBox="0 0 64 64" role="img" aria-label="Mark 32px"><use href="#mark"/></svg>
+        <svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="Mark 16px"><use href="#mark"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Brand palette</h2>
+    <p class="lead">Sampled from logo-source.png. These are brand colors for the logo and gradients; UI colors come from the semantic tokens below.</p>
+    <div class="swatches"><div class="sw"><i style="background:#041329"></i><div><b>Navy</b><span class="mono">#041329</span> · <span>background</span></div></div><div class="sw"><i style="background:#05ffff"></i><div><b>Beam</b><span class="mono">#05ffff</span> · <span>incoming light</span></div></div><div class="sw"><i style="background:#ffbb08"></i><div><b>Ray orange</b><span class="mono">#ffbb08</span> · <span>ray 1</span></div></div><div class="sw"><i style="background:#06fc83"></i><div><b>Ray green</b><span class="mono">#06fc83</span> · <span>ray 2</span></div></div><div class="sw"><i style="background:#02e9f8"></i><div><b>Ray cyan</b><span class="mono">#02e9f8</span> · <span>ray 3</span></div></div><div class="sw"><i style="background:#3590fb"></i><div><b>Ray blue</b><span class="mono">#3590fb</span> · <span>ray 4</span></div></div><div class="sw"><i style="background:#c65cf3"></i><div><b>Ray violet</b><span class="mono">#c65cf3</span> · <span>ray 5</span></div></div><div class="sw"><i style="background:#01d6fd"></i><div><b>Edge cyan</b><span class="mono">#01d6fd</span> · <span>prism edge</span></div></div><div class="sw"><i style="background:#675efb"></i><div><b>Edge indigo</b><span class="mono">#675efb</span> · <span>prism edge</span></div></div><div class="sw"><i style="background:#cd42f9"></i><div><b>Edge magenta</b><span class="mono">#cd42f9</span> · <span>prism edge</span></div></div></div>
+    <div class="grad" style="background: var(--spectrum)" title="--spectrum"></div>
+    <p class="hint" style="margin-top:6px"><span class="mono">--spectrum</span>: the five rays, left to right</p>
+    <div class="grad" style="background: var(--prism-edge)" title="--prism-edge"></div>
+    <p class="hint" style="margin-top:6px"><span class="mono">--prism-edge</span>: the prism outline, cyan to magenta</p>
+  </section>
+
+  <section>
+    <h2>Themes</h2>
+    <p class="lead">Same markup, light, dark and sgajo tokens (stacked on narrow screens). Dark is the fallback theme; sgajo is a dark-type violet, cyan and yellow theme.</p>
+    <div class="themes">
+      <div class="theme theme-light">
+    <div class="app-header"><div class="in">
+    <span class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>Prismage</span>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Projects</a><a href="#">Clients</a><a href="#">Admin</a></nav>
+    <div class="end">
+      <button class="btn btn-ghost btn-icon" aria-label="Theme"><svg class="i"><use href="#i-sun"/></svg></button>
+      <span class="avatar" aria-label="User menu">CV</span>
+    </div>
+  </div></div>
+  <div class="body">
+    <div>
+      <header class="project-header"><h3>Website redesign</h3><p class="hint">Projects / Website redesign</p></header>
+      <div class="project-tabs" role="tablist" aria-label="Project sections, light"><button role="tab" aria-selected="true">Tasks</button><button role="tab" aria-selected="false">Properties</button><button role="tab" aria-selected="false">Assets</button><button role="tab" aria-selected="false">Notes</button></div>
+      <div class="project-panel">No tasks in this project yet.</div>
+      <div class="theme-label">Light theme · tokens</div>
+      <div class="tok"><div style="background:var(--background);color:#0d182d">background<br><span class="mono">#f8fafd</span></div><div style="background:var(--foreground);color:#fff">foreground<br><span class="mono">#0d182d</span></div><div style="background:var(--card);color:var(--card-foreground)">card<br><span class="mono">#ffffff</span></div><div style="background:var(--popover);color:var(--popover-foreground)">popover<br><span class="mono">#ffffff</span></div><div style="background:var(--primary);color:var(--primary-foreground)">primary<br><span class="mono">#4636ce</span></div><div style="background:var(--secondary);color:var(--secondary-foreground)">secondary<br><span class="mono">#ebf1f8</span></div><div style="background:var(--muted);color:var(--muted-foreground)">muted<br><span class="mono">#ebf1f8</span></div><div style="background:var(--accent);color:var(--accent-foreground)">accent<br><span class="mono">#d9f4fb</span></div><div style="background:var(--destructive);color:#fff">destructive<br><span class="mono">#c51d28</span></div><div style="background:var(--border);color:#0d182d">border<br><span class="mono">#dce2e9</span></div><div style="background:var(--input);color:#0d182d">input<br><span class="mono">#86909f</span></div><div style="background:var(--ring);color:#fff">ring<br><span class="mono">#1779e1</span></div><div style="background:var(--chart-1);color:#0d182d">chart-1<br><span class="mono">#d57c11</span></div><div style="background:var(--chart-2);color:#0d182d">chart-2<br><span class="mono">#1da758</span></div><div style="background:var(--chart-3);color:#0d182d">chart-3<br><span class="mono">#1296ab</span></div><div style="background:var(--chart-4);color:#fff">chart-4<br><span class="mono">#0e6ee6</span></div><div style="background:var(--chart-5);color:#fff">chart-5<br><span class="mono">#9c35dd</span></div><div style="background:var(--status-planned);color:#fff">status-planned<br><span class="mono">#0b58bb</span></div><div style="background:var(--status-planned-bg);color:#0d182d">status-planned-bg<br><span class="mono">#e6effe</span></div><div style="background:var(--status-active);color:#fff">status-active<br><span class="mono">#106c3e</span></div><div style="background:var(--status-active-bg);color:#0d182d">status-active-bg<br><span class="mono">#d5f9e0</span></div><div style="background:var(--status-on-hold);color:#fff">status-on-hold<br><span class="mono">#8f520d</span></div><div style="background:var(--status-on-hold-bg);color:#0d182d">status-on-hold-bg<br><span class="mono">#fef0d8</span></div><div style="background:var(--status-done);color:#fff">status-done<br><span class="mono">#792fb5</span></div><div style="background:var(--status-done-bg);color:#0d182d">status-done-bg<br><span class="mono">#f2eafd</span></div><div style="background:var(--status-archived);color:#fff">status-archived<br><span class="mono">#575e69</span></div><div style="background:var(--status-archived-bg);color:#0d182d">status-archived-bg<br><span class="mono">#e8ebf1</span></div></div>
+    </div>
+    <div>
+      <div class="theme-label">Buttons</div>
+      <div class="row">
+        <button class="btn btn-default"><svg class="i"><use href="#i-plus"/></svg>New project</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-destructive"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+        <button class="btn btn-link">Link</button>
+        <button class="btn btn-default" disabled>Disabled</button>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Inputs</div>
+      <div class="form-grid">
+        <div class="field"><label for="n-light">Project name</label><input class="input" id="n-light" placeholder="e.g. Website redesign"><span class="hint">Visible to the project team.</span></div>
+        <div class="field"><label for="s-light">Status</label><div class="select-wrap"><select class="select" id="s-light"><option>Planned</option><option selected>Active</option><option>On hold</option><option>Done</option><option>Archived</option></select><svg class="i"><use href="#i-chev"/></svg></div></div>
+        <div class="field"><label for="f-light">Focused</label><input class="input focus" id="f-light" value="Acme Corp"></div>
+        <div class="field"><label for="e-light">Invalid</label><input class="input" id="e-light" aria-invalid="true" value="x"><span class="err">Name must be at least 2 characters.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Badges · project status</div>
+      <div class="row">
+        <span class="badge st st-planned">Planned</span><span class="badge st st-active">Active</span><span class="badge st st-on-hold">On hold</span><span class="badge st st-done">Done</span><span class="badge st st-archived">Archived</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="badge badge-default">Default</span><span class="badge badge-secondary">Secondary</span><span class="badge badge-outline">Outline</span><span class="badge badge-destructive">Destructive</span>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Project cards (dashboard)</div>
+      <div class="cards">
+        <article class="card"><div class="cover"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Website redesign</h3><span class="badge st st-active">Active</span></div><span class="meta">Acme Corp · updated 2 h ago</span></div></article>
+        <article class="card"><div class="cover cover-img" role="img" aria-label="Cover image placeholder"></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Mobile app v2</h3><span class="badge st st-on-hold">On hold</span></div><span class="meta">Globex · updated yesterday</span></div></article>
+      </div>
+      <p class="hint" style="margin-top:6px">Left: no cover (flat muted placeholder). Right: stand-in for a real cover image.</p>
+    </div>
+    <div>
+      <div class="theme-label">Table</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Project</th><th>Client</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Website redesign</td><td class="muted">Acme Corp</td><td><span class="badge st st-active">Active</span></td></tr>
+          <tr><td>Brand guidelines</td><td class="muted">Initech</td><td><span class="badge st st-planned">Planned</span></td></tr>
+          <tr><td>Q3 audit</td><td class="muted">Globex</td><td><span class="badge st st-done">Done</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="theme-label">Dialog</div>
+      <div class="stage">
+        <div class="dialog" role="dialog" aria-label="Archive project">
+          <button class="btn btn-ghost btn-icon x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+          <div style="display:grid;gap:4px"><h3>Archive project?</h3><p>“Website redesign” will be hidden from the dashboard. You can restore it later.</p></div>
+          <div class="actions"><button class="btn btn-outline">Cancel</button><button class="btn btn-default">Archive</button></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Toasts</div>
+      <div style="display:grid;gap:8px">
+        <div class="toast" role="status"><svg class="i t-ok"><use href="#i-ok"/></svg><div><b style="font-weight:500">Project created</b><small>Website redesign is ready.</small></div></div>
+        <div class="toast" role="alert"><svg class="i t-err"><use href="#i-alert"/></svg><div><b style="font-weight:500">Could not save the theme</b><small>Your previous choice was restored.</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="theme dark theme-dark">
+    <div class="app-header"><div class="in">
+    <span class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>Prismage</span>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Projects</a><a href="#">Clients</a><a href="#">Admin</a></nav>
+    <div class="end">
+      <button class="btn btn-ghost btn-icon" aria-label="Theme"><svg class="i"><use href="#i-moon"/></svg></button>
+      <span class="avatar" aria-label="User menu">CV</span>
+    </div>
+  </div></div>
+  <div class="body">
+    <div>
+      <header class="project-header"><h3>Website redesign</h3><p class="hint">Projects / Website redesign</p></header>
+      <div class="project-tabs" role="tablist" aria-label="Project sections, dark"><button role="tab" aria-selected="true">Tasks</button><button role="tab" aria-selected="false">Properties</button><button role="tab" aria-selected="false">Assets</button><button role="tab" aria-selected="false">Notes</button></div>
+      <div class="project-panel">No tasks in this project yet.</div>
+      <div class="theme-label">Dark theme · tokens</div>
+      <div class="tok"><div style="background:var(--background);color:#fff">background<br><span class="mono">#051125</span></div><div style="background:var(--foreground);color:#0d182d">foreground<br><span class="mono">#edf2f8</span></div><div style="background:var(--card);color:var(--card-foreground)">card<br><span class="mono">#0e1a2f</span></div><div style="background:var(--popover);color:var(--popover-foreground)">popover<br><span class="mono">#121f34</span></div><div style="background:var(--primary);color:var(--primary-foreground)">primary<br><span class="mono">#4b8fff</span></div><div style="background:var(--secondary);color:var(--secondary-foreground)">secondary<br><span class="mono">#1c293f</span></div><div style="background:var(--muted);color:var(--muted-foreground)">muted<br><span class="mono">#1c263a</span></div><div style="background:var(--accent);color:var(--accent-foreground)">accent<br><span class="mono">#1f2d4c</span></div><div style="background:var(--destructive);color:#0d182d">destructive<br><span class="mono">#ff6367</span></div><div style="background:var(--border);color:#fff">border<br><span class="mono">#232e42</span></div><div style="background:var(--input);color:#fff">input<br><span class="mono">#5b6983</span></div><div style="background:var(--ring);color:#0d182d">ring<br><span class="mono">#11bff0</span></div><div style="background:var(--chart-1);color:#0d182d">chart-1<br><span class="mono">#fdba2f</span></div><div style="background:var(--chart-2);color:#0d182d">chart-2<br><span class="mono">#3ddf7d</span></div><div style="background:var(--chart-3);color:#0d182d">chart-3<br><span class="mono">#1ee4f6</span></div><div style="background:var(--chart-4);color:#0d182d">chart-4<br><span class="mono">#4699fe</span></div><div style="background:var(--chart-5);color:#0d182d">chart-5<br><span class="mono">#cc6ef8</span></div><div style="background:var(--status-planned);color:#0d182d">status-planned<br><span class="mono">#8cc3fc</span></div><div style="background:var(--status-planned-bg);color:#fff">status-planned-bg<br><span class="mono">#162e50</span></div><div style="background:var(--status-active);color:#0d182d">status-active<br><span class="mono">#72eaa2</span></div><div style="background:var(--status-active-bg);color:#fff">status-active-bg<br><span class="mono">#0a3723</span></div><div style="background:var(--status-on-hold);color:#0d182d">status-on-hold<br><span class="mono">#fec766</span></div><div style="background:var(--status-on-hold-bg);color:#fff">status-on-hold-bg<br><span class="mono">#402c12</span></div><div style="background:var(--status-done);color:#0d182d">status-done<br><span class="mono">#dcaefe</span></div><div style="background:var(--status-done-bg);color:#fff">status-done-bg<br><span class="mono">#37214d</span></div><div style="background:var(--status-archived);color:#0d182d">status-archived<br><span class="mono">#a6afbb</span></div><div style="background:var(--status-archived-bg);color:#fff">status-archived-bg<br><span class="mono">#232933</span></div></div>
+    </div>
+    <div>
+      <div class="theme-label">Buttons</div>
+      <div class="row">
+        <button class="btn btn-default"><svg class="i"><use href="#i-plus"/></svg>New project</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-destructive"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+        <button class="btn btn-link">Link</button>
+        <button class="btn btn-default" disabled>Disabled</button>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Inputs</div>
+      <div class="form-grid">
+        <div class="field"><label for="n-dark">Project name</label><input class="input" id="n-dark" placeholder="e.g. Website redesign"><span class="hint">Visible to the project team.</span></div>
+        <div class="field"><label for="s-dark">Status</label><div class="select-wrap"><select class="select" id="s-dark"><option>Planned</option><option selected>Active</option><option>On hold</option><option>Done</option><option>Archived</option></select><svg class="i"><use href="#i-chev"/></svg></div></div>
+        <div class="field"><label for="f-dark">Focused</label><input class="input focus" id="f-dark" value="Acme Corp"></div>
+        <div class="field"><label for="e-dark">Invalid</label><input class="input" id="e-dark" aria-invalid="true" value="x"><span class="err">Name must be at least 2 characters.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Badges · project status</div>
+      <div class="row">
+        <span class="badge st st-planned">Planned</span><span class="badge st st-active">Active</span><span class="badge st st-on-hold">On hold</span><span class="badge st st-done">Done</span><span class="badge st st-archived">Archived</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="badge badge-default">Default</span><span class="badge badge-secondary">Secondary</span><span class="badge badge-outline">Outline</span><span class="badge badge-destructive">Destructive</span>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Project cards (dashboard)</div>
+      <div class="cards">
+        <article class="card"><div class="cover"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Website redesign</h3><span class="badge st st-active">Active</span></div><span class="meta">Acme Corp · updated 2 h ago</span></div></article>
+        <article class="card"><div class="cover cover-img" role="img" aria-label="Cover image placeholder"></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Mobile app v2</h3><span class="badge st st-on-hold">On hold</span></div><span class="meta">Globex · updated yesterday</span></div></article>
+      </div>
+      <p class="hint" style="margin-top:6px">Left: no cover (flat muted placeholder). Right: stand-in for a real cover image.</p>
+    </div>
+    <div>
+      <div class="theme-label">Table</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Project</th><th>Client</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Website redesign</td><td class="muted">Acme Corp</td><td><span class="badge st st-active">Active</span></td></tr>
+          <tr><td>Brand guidelines</td><td class="muted">Initech</td><td><span class="badge st st-planned">Planned</span></td></tr>
+          <tr><td>Q3 audit</td><td class="muted">Globex</td><td><span class="badge st st-done">Done</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="theme-label">Dialog</div>
+      <div class="stage">
+        <div class="dialog" role="dialog" aria-label="Archive project">
+          <button class="btn btn-ghost btn-icon x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+          <div style="display:grid;gap:4px"><h3>Archive project?</h3><p>“Website redesign” will be hidden from the dashboard. You can restore it later.</p></div>
+          <div class="actions"><button class="btn btn-outline">Cancel</button><button class="btn btn-default">Archive</button></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Toasts</div>
+      <div style="display:grid;gap:8px">
+        <div class="toast" role="status"><svg class="i t-ok"><use href="#i-ok"/></svg><div><b style="font-weight:500">Project created</b><small>Website redesign is ready.</small></div></div>
+        <div class="toast" role="alert"><svg class="i t-err"><use href="#i-alert"/></svg><div><b style="font-weight:500">Could not save the theme</b><small>Your previous choice was restored.</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div class="theme dark theme-sgajo">
+    <div class="app-header"><div class="in">
+    <span class="brand"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>Prismage</span>
+    <nav class="nav" aria-label="Main"><a href="#" aria-current="page">Projects</a><a href="#">Clients</a><a href="#">Admin</a></nav>
+    <div class="end">
+      <button class="btn btn-ghost btn-icon" aria-label="Theme"><svg class="i"><use href="#i-palette"/></svg></button>
+      <span class="avatar" aria-label="User menu">CV</span>
+    </div>
+  </div></div>
+  <div class="body">
+    <div>
+      <header class="project-header"><h3>Website redesign</h3><p class="hint">Projects / Website redesign</p></header>
+      <div class="project-tabs" role="tablist" aria-label="Project sections, sgajo"><button role="tab" aria-selected="true">Tasks</button><button role="tab" aria-selected="false">Properties</button><button role="tab" aria-selected="false">Assets</button><button role="tab" aria-selected="false">Notes</button></div>
+      <div class="project-panel">No tasks in this project yet.</div>
+      <div class="theme-label">Sgajo theme · tokens</div>
+      <div class="tok"><div style="background:var(--background);color:#f1edfa">background<br><span class="mono">#2b2640</span></div><div style="background:var(--foreground);color:#1a1530">foreground<br><span class="mono">#f1edfa</span></div><div style="background:var(--card);color:#f1edfa">card<br><span class="mono">#352f4d</span></div><div style="background:var(--popover);color:#f1edfa">popover<br><span class="mono">#3b3558</span></div><div style="background:var(--primary);color:#1a1530">primary<br><span class="mono">#2fd0e6</span></div><div style="background:var(--secondary);color:#f1edfa">secondary<br><span class="mono">#40395f</span></div><div style="background:var(--muted);color:#f1edfa">muted<br><span class="mono">#38324f</span></div><div style="background:var(--accent);color:#f1edfa">accent<br><span class="mono">#463f6d</span></div><div style="background:var(--destructive);color:#1a1530">destructive<br><span class="mono">#ff8a9c</span></div><div style="background:var(--border);color:#f1edfa">border<br><span class="mono">#4d4575</span></div><div style="background:var(--input);color:#1a1530">input<br><span class="mono">#8076ae</span></div><div style="background:var(--ring);color:#1a1530">ring<br><span class="mono">#5fdcee</span></div><div style="background:var(--chart-1);color:#1a1530">chart-1<br><span class="mono">#ffd23f</span></div><div style="background:var(--chart-2);color:#1a1530">chart-2<br><span class="mono">#5fe0a0</span></div><div style="background:var(--chart-3);color:#1a1530">chart-3<br><span class="mono">#3cd6ec</span></div><div style="background:var(--chart-4);color:#1a1530">chart-4<br><span class="mono">#7a9cff</span></div><div style="background:var(--chart-5);color:#1a1530">chart-5<br><span class="mono">#c58cf5</span></div><div style="background:var(--status-planned);color:#1a1530">status-planned<br><span class="mono">#8cc3fc</span></div><div style="background:var(--status-planned-bg);color:#f1edfa">status-planned-bg<br><span class="mono">#162e50</span></div><div style="background:var(--status-active);color:#1a1530">status-active<br><span class="mono">#72eaa2</span></div><div style="background:var(--status-active-bg);color:#f1edfa">status-active-bg<br><span class="mono">#0a3723</span></div><div style="background:var(--status-on-hold);color:#1a1530">status-on-hold<br><span class="mono">#ffd23f</span></div><div style="background:var(--status-on-hold-bg);color:#f1edfa">status-on-hold-bg<br><span class="mono">#402c12</span></div><div style="background:var(--status-done);color:#1a1530">status-done<br><span class="mono">#dcaefe</span></div><div style="background:var(--status-done-bg);color:#f1edfa">status-done-bg<br><span class="mono">#37214d</span></div><div style="background:var(--status-archived);color:#1a1530">status-archived<br><span class="mono">#bab3c8</span></div><div style="background:var(--status-archived-bg);color:#f1edfa">status-archived-bg<br><span class="mono">#302a3b</span></div></div>
+    </div>
+    <div>
+      <div class="theme-label">Buttons</div>
+      <div class="row">
+        <button class="btn btn-default"><svg class="i"><use href="#i-plus"/></svg>New project</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-destructive"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+        <button class="btn btn-link">Link</button>
+        <button class="btn btn-default" disabled>Disabled</button>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Inputs</div>
+      <div class="form-grid">
+        <div class="field"><label for="n-dark">Project name</label><input class="input" id="n-dark" placeholder="e.g. Website redesign"><span class="hint">Visible to the project team.</span></div>
+        <div class="field"><label for="s-dark">Status</label><div class="select-wrap"><select class="select" id="s-dark"><option>Planned</option><option selected>Active</option><option>On hold</option><option>Done</option><option>Archived</option></select><svg class="i"><use href="#i-chev"/></svg></div></div>
+        <div class="field"><label for="f-dark">Focused</label><input class="input focus" id="f-dark" value="Acme Corp"></div>
+        <div class="field"><label for="e-dark">Invalid</label><input class="input" id="e-dark" aria-invalid="true" value="x"><span class="err">Name must be at least 2 characters.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Badges · project status</div>
+      <div class="row">
+        <span class="badge st st-planned">Planned</span><span class="badge st st-active">Active</span><span class="badge st st-on-hold">On hold</span><span class="badge st st-done">Done</span><span class="badge st st-archived">Archived</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="badge badge-default">Default</span><span class="badge badge-secondary">Secondary</span><span class="badge badge-outline">Outline</span><span class="badge badge-destructive">Destructive</span>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Project cards (dashboard)</div>
+      <div class="cards">
+        <article class="card"><div class="cover"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Website redesign</h3><span class="badge st st-active">Active</span></div><span class="meta">Acme Corp · updated 2 h ago</span></div></article>
+        <article class="card"><div class="cover cover-img" role="img" aria-label="Cover image placeholder"></div>
+          <div class="content"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h3 style="font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Mobile app v2</h3><span class="badge st st-on-hold">On hold</span></div><span class="meta">Globex · updated yesterday</span></div></article>
+      </div>
+      <p class="hint" style="margin-top:6px">Left: no cover (flat muted placeholder). Right: stand-in for a real cover image.</p>
+    </div>
+    <div>
+      <div class="theme-label">Table</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Project</th><th>Client</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Website redesign</td><td class="muted">Acme Corp</td><td><span class="badge st st-active">Active</span></td></tr>
+          <tr><td>Brand guidelines</td><td class="muted">Initech</td><td><span class="badge st st-planned">Planned</span></td></tr>
+          <tr><td>Q3 audit</td><td class="muted">Globex</td><td><span class="badge st st-done">Done</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="theme-label">Dialog</div>
+      <div class="stage">
+        <div class="dialog" role="dialog" aria-label="Archive project">
+          <button class="btn btn-ghost btn-icon x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+          <div style="display:grid;gap:4px"><h3>Archive project?</h3><p>“Website redesign” will be hidden from the dashboard. You can restore it later.</p></div>
+          <div class="actions"><button class="btn btn-outline">Cancel</button><button class="btn btn-default">Archive</button></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="theme-label">Toasts</div>
+      <div style="display:grid;gap:8px">
+        <div class="toast" role="status"><svg class="i t-ok"><use href="#i-ok"/></svg><div><b style="font-weight:500">Project created</b><small>Website redesign is ready.</small></div></div>
+        <div class="toast" role="alert"><svg class="i t-err"><use href="#i-alert"/></svg><div><b style="font-weight:500">Could not save the theme</b><small>Your previous choice was restored.</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <p class="lead">Geist for everything in the UI (already installed as @fontsource-variable/geist). Geist Mono is optional for IDs, code and tabular values (new package, needs approval).</p>
+    <div class="type-row"><code>3xl / 600</code><div style="font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.02em">Page title</div></div>
+    <div class="type-row"><code>2xl / 600</code><div style="font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em">Section heading</div></div>
+    <div class="type-row"><code>xl / 600</code><div style="font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em">Card or dialog title</div></div>
+    <div class="type-row"><code>base / 500</code><div style="font-size:16px;line-height:24px;font-weight:500">Emphasised body, card titles</div></div>
+    <div class="type-row"><code>sm / 400</code><div>Default UI text: tables, forms, menus, body copy. The quick brown fox jumps over the lazy dog.</div></div>
+    <div class="type-row"><code>xs / 500</code><div style="font-size:12px;line-height:16px;font-weight:500">Badges, captions, helper text</div></div>
+    <div class="type-row"><code>mono sm</code><div class="mono">PRJ-0042 · 2026-11-06 · 1,234.50</div></div>
+  </section>
+</div>
+<footer><div class="wrap">Prismage design system proposal · tokens in tokens.css · details in README.md</div></footer>
+</body>
+</html>

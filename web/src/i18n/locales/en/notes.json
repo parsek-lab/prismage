@@ -1,0 +1,22 @@
+{
+  "task": "Task: {{title}}",
+  "placeholder": "Write a note. Markdown is supported.",
+  "preview": "Preview",
+  "add": "Add note",
+  "empty": "No notes yet",
+  "editLabel": "Note body",
+  "emptyDescription": "Write the first one above.",
+  "confirmDeleteTitle": "Delete this note?",
+  "confirmDelete": "The note is removed from the project.",
+  "deleteAction": "Delete note",
+  "emptyFiltered": "No notes match the filters",
+  "filters": {
+    "hideTaskItems": "Hide task notes",
+    "search": "Search notes",
+    "author": "Author",
+    "allAuthors": "All authors"
+  },
+  "showMore": "Show more",
+  "showLess": "Show less",
+  "formattedContent": "Formatted content"
+}

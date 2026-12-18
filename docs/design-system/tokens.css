@@ -1,0 +1,211 @@
+/*
+ * Prismage design tokens — approved; synchronized with web/src/index.css.
+ *
+ * The :root, .dark and [data-theme='sgajo'] blocks replace the ones in web/src/index.css.
+ * Sgajo is a dark-type theme: it is applied together with the `dark` class.
+ * Values are OKLCH or exact sRGB hex. Hex equivalents and
+ * contrast ratios are listed in README.md.
+ *
+ * Non-shadcn variables: --area-*, --section-*, --status-*, --spectrum, --prism-edge.
+ * Area and section colours identify location through a 2 px border plus a background tint
+ * (--tint, --tint-active; colour-mix of the location colour into --background).
+ * Measured WCAG ratios: see README.md; checked by scripts/check-contrast.ts.
+ * To use them as Tailwind utilities (bg-status-active, text-status-active, ...)
+ * add the @theme inline lines at the bottom of this file to the existing
+ * @theme inline block in index.css.
+ */
+
+:root {
+    --background: oklch(0.985 0.004 258);
+    --foreground: oklch(0.21 0.045 262);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.21 0.045 262);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.21 0.045 262);
+    --primary: oklch(0.46 0.22 278);
+    --primary-foreground: oklch(0.985 0.004 258);
+    --secondary: oklch(0.955 0.012 258);
+    --secondary-foreground: oklch(0.26 0.05 262);
+    --muted: oklch(0.955 0.012 258);
+    --muted-foreground: oklch(0.5 0.03 258);
+    --accent: oklch(0.95 0.03 215);
+    --accent-foreground: oklch(0.26 0.05 250);
+    --destructive: oklch(0.53 0.2 25);
+    --border: oklch(0.91 0.012 258);
+    --input: oklch(0.65 0.025 258);
+    --ring: oklch(0.58 0.18 255);
+    --chart-1: oklch(0.67 0.15 62);
+    --chart-2: oklch(0.64 0.16 152);
+    --chart-3: oklch(0.62 0.105 212);
+    --chart-4: oklch(0.56 0.2 258);
+    --chart-5: oklch(0.56 0.24 308);
+    --sidebar: oklch(0.97 0.008 258);
+    --sidebar-foreground: oklch(0.21 0.045 262);
+    --sidebar-primary: oklch(0.46 0.22 278);
+    --sidebar-primary-foreground: oklch(0.985 0.004 258);
+    --sidebar-accent: oklch(0.93 0.03 215);
+    --sidebar-accent-foreground: oklch(0.26 0.05 250);
+    --sidebar-border: oklch(0.91 0.012 258);
+    --sidebar-ring: oklch(0.58 0.18 255);
+    --radius: 0; /* square corners everywhere except avatars and the status dot (maintainer review) */
+    /* Brand gradients (identical in both themes; usage rules in README.md) */
+    --spectrum: linear-gradient(90deg, #ffbb08, #06fc83, #02e9f8, #3590fb, #c65cf3);
+    --prism-edge: linear-gradient(135deg, #01d6fd, #3c7bfa 45%, #894cfb 75%, #cd42f9);
+    --area-dashboard: #477b80;
+    --area-projects: #706893;
+    --area-clients: #8a725b;
+    --area-tasks: #6b783f;
+    --area-admin: #906378;
+    --section-tasks: #577c9c;
+    --section-properties: #836582;
+    --section-assets: #577d68;
+    --section-notes: #9a6b51;
+    /* Background tint strength of area headers and project panels (share of the location colour). */
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.48 0.17 258);
+    --status-planned-bg: oklch(0.95 0.022 258);
+    --status-active: oklch(0.47 0.11 155);
+    --status-active-bg: oklch(0.95 0.05 155);
+    --status-on-hold: oklch(0.5 0.11 62);
+    --status-on-hold-bg: oklch(0.96 0.035 80);
+    --status-done: oklch(0.48 0.2 305);
+    --status-done-bg: oklch(0.95 0.026 305);
+    --status-archived: oklch(0.48 0.02 258);
+    --status-archived-bg: oklch(0.94 0.008 258);
+}
+
+.dark {
+    --background: oklch(0.18 0.045 258);
+    --foreground: oklch(0.96 0.01 250);
+    --card: oklch(0.22 0.045 260);
+    --card-foreground: oklch(0.96 0.01 250);
+    --popover: oklch(0.24 0.045 260);
+    --popover-foreground: oklch(0.96 0.01 250);
+    --primary: #4b8fff;
+    --primary-foreground: oklch(0.18 0.045 258);
+    --secondary: oklch(0.28 0.045 262);
+    --secondary-foreground: oklch(0.96 0.01 250);
+    --muted: oklch(0.27 0.04 262);
+    --muted-foreground: oklch(0.73 0.03 255);
+    --accent: oklch(0.3 0.06 265);
+    --accent-foreground: oklch(0.96 0.01 250);
+    --destructive: oklch(0.7 0.19 22);
+    --border: oklch(0.3 0.04 262);
+    --input: oklch(0.52 0.045 262);
+    --ring: oklch(0.75 0.14 225);
+    --chart-1: oklch(0.83 0.16 80);
+    --chart-2: oklch(0.8 0.19 152);
+    --chart-3: oklch(0.84 0.14 205);
+    --chart-4: oklch(0.68 0.17 255);
+    --chart-5: oklch(0.7 0.21 314);
+    --sidebar: oklch(0.2 0.045 259);
+    --sidebar-foreground: oklch(0.96 0.01 250);
+    --sidebar-primary: #4b8fff;
+    --sidebar-primary-foreground: oklch(0.18 0.045 258);
+    --sidebar-accent: oklch(0.3 0.06 265);
+    --sidebar-accent-foreground: oklch(0.96 0.01 250);
+    --sidebar-border: oklch(0.3 0.04 262);
+    --sidebar-ring: oklch(0.75 0.14 225);
+    --area-dashboard: #7dabad;
+    --area-projects: #a59ac2;
+    --area-clients: #baa18a;
+    --area-tasks: #a2ad76;
+    --area-admin: #bc94a8;
+    --section-tasks: #88a6c1;
+    --section-properties: #b294b1;
+    --section-assets: #87ac96;
+    --section-notes: #c39a7e;
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.8 0.1 250);
+    --status-planned-bg: oklch(0.3 0.07 258);
+    --status-active: oklch(0.85 0.15 155);
+    --status-active-bg: oklch(0.3 0.06 160);
+    --status-on-hold: oklch(0.86 0.13 80);
+    --status-on-hold-bg: oklch(0.31 0.05 70);
+    --status-done: oklch(0.82 0.12 310);
+    --status-done-bg: oklch(0.3 0.08 305);
+    --status-archived: oklch(0.75 0.02 258);
+    --status-archived-bg: oklch(0.28 0.02 258);
+}
+
+/* Sgajo: a dark-type theme (the `dark` class still applies) on violet, cyan and yellow.
+   Cyan marks primary actions, links and focus; yellow marks highlights; violet builds surfaces. */
+[data-theme='sgajo'] {
+    --background: #2b2640;
+    --foreground: #f1edfa;
+    --card: #352f4d;
+    --card-foreground: #f1edfa;
+    --popover: #3b3558;
+    --popover-foreground: #f1edfa;
+    --primary: #2fd0e6;
+    --primary-foreground: #1a1530;
+    --secondary: #40395f;
+    --secondary-foreground: #f1edfa;
+    --muted: #38324f;
+    --muted-foreground: #bdb5d6;
+    --accent: #463f6d;
+    --accent-foreground: #ffdc6b;
+    --destructive: #ff8a9c;
+    --border: #4d4575;
+    --input: #8076ae;
+    --ring: #5fdcee;
+    --chart-1: #ffd23f;
+    --chart-2: #5fe0a0;
+    --chart-3: #3cd6ec;
+    --chart-4: #7a9cff;
+    --chart-5: #c58cf5;
+    --sidebar: #322c49;
+    --sidebar-foreground: #f1edfa;
+    --sidebar-primary: #2fd0e6;
+    --sidebar-primary-foreground: #1a1530;
+    --sidebar-accent: #463f6d;
+    --sidebar-accent-foreground: #ffdc6b;
+    --sidebar-border: #4d4575;
+    --sidebar-ring: #5fdcee;
+    --area-dashboard: #6fc9d6;
+    --area-projects: #b09cf0;
+    --area-clients: #d2ac7c;
+    --area-tasks: #9cc05c;
+    --area-admin: #e68fb5;
+    --section-tasks: #74a6ee;
+    --section-properties: #c487dc;
+    --section-assets: #5ec394;
+    --section-notes: #f0a06a;
+    --tint: 12%;
+    --tint-active: 20%;
+    --status-planned: oklch(0.8 0.1 250);
+    --status-planned-bg: oklch(0.3 0.07 258);
+    --status-active: oklch(0.85 0.15 155);
+    --status-active-bg: oklch(0.3 0.06 160);
+    --status-on-hold: #ffd23f;
+    --status-on-hold-bg: oklch(0.31 0.05 70);
+    --status-done: oklch(0.82 0.12 310);
+    --status-done-bg: oklch(0.3 0.08 305);
+    --status-archived: oklch(0.78 0.03 300);
+    --status-archived-bg: oklch(0.3 0.03 300);
+}
+
+/* Additions for the existing `@theme inline` block in index.css. */
+@theme inline {
+    --color-area-dashboard: var(--area-dashboard);
+    --color-area-projects: var(--area-projects);
+    --color-area-clients: var(--area-clients);
+    --color-area-tasks: var(--area-tasks);
+    --color-area-admin: var(--area-admin);
+    --color-section-tasks: var(--section-tasks);
+    --color-section-properties: var(--section-properties);
+    --color-section-assets: var(--section-assets);
+    --color-section-notes: var(--section-notes);
+    --color-status-planned: var(--status-planned);
+    --color-status-planned-bg: var(--status-planned-bg);
+    --color-status-active: var(--status-active);
+    --color-status-active-bg: var(--status-active-bg);
+    --color-status-on-hold: var(--status-on-hold);
+    --color-status-on-hold-bg: var(--status-on-hold-bg);
+    --color-status-done: var(--status-done);
+    --color-status-done-bg: var(--status-done-bg);
+    --color-status-archived: var(--status-archived);
+    --color-status-archived-bg: var(--status-archived-bg);
+}

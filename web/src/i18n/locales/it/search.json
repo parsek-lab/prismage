@@ -1,0 +1,17 @@
+{
+  "open": "Cerca",
+  "shortcut": "Ctrl K",
+  "title": "Cerca",
+  "description": "Cerca progetti, proprietà, note, attività e risorse.",
+  "placeholder": "Cerca…",
+  "minChars": "Digita almeno 2 caratteri.",
+  "empty": "Nessun risultato.",
+  "error": "Ricerca non riuscita. Riprova.",
+  "types": {
+    "project": "Progetto",
+    "property": "Proprietà",
+    "note": "Nota",
+    "task": "Attività",
+    "asset": "Risorsa"
+  }
+}

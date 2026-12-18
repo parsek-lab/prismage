@@ -1,0 +1,29 @@
+{
+  "title": "Teams",
+  "description": "Teams give their members access to projects. Every user, including admins, needs a team to see a project. Each user also has a private team that cannot be renamed or deleted.",
+  "access": "Access",
+  "levelFor": "Access for {{name}}",
+  "levels": {
+    "read": "Read only",
+    "write": "Can edit"
+  },
+  "projectNeedsTeam": "Select at least one team.",
+  "projectNeedsOwnTeam": "Select at least one of your teams, or you will lose access to the project.",
+  "new": "New team",
+  "create": "Create team",
+  "name": "Name",
+  "members": "Members",
+  "private": "Private",
+  "privateTeam": "Private team",
+  "privateTeamOwned": "{{owner}} team (private)",
+  "noMembers": "No members",
+  "empty": "No teams yet",
+  "rename": "Rename",
+  "renameTitle": "Rename {{name}}",
+  "editMembers": "Edit members",
+  "membersTitle": "Members of {{name}}",
+  "membersChanged": "Another admin changed the members of this team while you were editing. The list now shows the current members: review it and save again.",
+  "deleteTitle": "Delete {{name}}?",
+  "deleteDescription": "A team used by a project cannot be deleted. Remove it from its projects first.",
+  "deleteAction": "Delete team"
+}

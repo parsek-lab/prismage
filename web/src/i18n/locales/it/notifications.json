@@ -1,0 +1,32 @@
+{
+  "title_one": "{{count}} notifica non letta",
+  "title_many": "{{count}} di notifiche non lette",
+  "title_other": "{{count}} notifiche non lette",
+  "empty": "Nessuna notifica.",
+  "markAllRead": "Segna tutte come lette",
+  "someone": "Qualcuno",
+  "unread": "Notifica non letta",
+  "resolved": "Notifica aperta",
+  "types": {
+    "task_status_changed": "{{actor}} ha cambiato {{title}} da {{oldStatus}} a {{newStatus}}",
+    "task_assigned": "{{actor}} ti ha assegnato {{title}}",
+    "project_shared": "{{actor}} ha condiviso {{project}} con te (accesso attuale: {{level}})",
+    "note_mentioned": "{{actor}} ti ha menzionato in una nota in {{project}}",
+    "task_mentioned": "{{actor}} ti ha menzionato in {{title}}",
+    "task_note_added": "{{actor}} ha aggiunto una nota in {{project}}",
+    "task_note_added_task": "{{actor}} ha aggiunto una nota a {{title}} in {{project}}"
+  },
+  "deepLink": {
+    "missing": "Questa notifica non è più disponibile."
+  },
+  "source": "Da {{name}}",
+  "typesRich": {
+    "task_assigned": "Ti è stata assegnata <task>{{title}}</task>",
+    "task_status_changed": "<task>{{title}}</task> è passata da {{oldStatus}} a {{newStatus}}",
+    "task_mentioned": "Sei stato menzionato in <task>{{title}}</task>",
+    "note_mentioned": "Sei stato menzionato in una <note>nota</note>",
+    "task_note_added": "Una <note>nota</note> è stata aggiunta",
+    "task_note_added_task": "Una <note>nota</note> è stata aggiunta a <task>{{title}}</task>",
+    "project_shared": "<project><strong>{{project}}</strong></project> è stato condiviso con te (accesso attuale: {{level}})"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "menu": "Changelog",
+  "title": "Changelog",
+  "description": "What changed in Prismage, week by week.",
+  "weekTitle": "{{range}} ({{week}})",
+  "type": {
+    "feat": "New",
+    "fix": "Fix"
+  },
+  "areas": {
+    "tasks": "Tasks",
+    "dashboard": "Dashboard and notifications",
+    "projects": "Projects",
+    "assets": "Assets",
+    "properties": "Properties",
+    "general": "General",
+    "admin": "Admin",
+    "cli": "CLI"
+  },
+  "alert": "What's new in Prismage",
+  "dismiss": "Dismiss the changelog notice"
+}

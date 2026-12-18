@@ -1,0 +1,17 @@
+{
+  "open": "Search",
+  "shortcut": "Ctrl K",
+  "title": "Search",
+  "description": "Search projects, properties, notes, tasks and assets.",
+  "placeholder": "Search…",
+  "minChars": "Type at least 2 characters.",
+  "empty": "No results.",
+  "error": "Search failed. Try again.",
+  "types": {
+    "project": "Project",
+    "property": "Property",
+    "note": "Note",
+    "task": "Task",
+    "asset": "Asset"
+  }
+}

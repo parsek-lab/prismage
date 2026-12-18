@@ -1,0 +1,9 @@
+{
+  "title": "Upload settings",
+  "maxBytes": "Maximum file size (bytes)",
+  "maxBytesHelp": "Enter an integer from 1 to 5,368,709,120 bytes. Limits apply to new tokens and upload completion.",
+  "allowedTypes": "Allowed content types",
+  "allowedTypesHelp": "Clear every type to disable uploads. Store MIME metadata is not content validation.",
+  "save": "Save settings",
+  "saved": "Upload settings saved."
+}

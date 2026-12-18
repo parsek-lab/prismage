@@ -1,0 +1,2 @@
+ALTER TABLE "users" ADD COLUMN "is_agent" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "users" ADD CONSTRAINT "users_agent_not_admin" CHECK (not ("users"."is_agent" and "users"."is_admin"));

@@ -1,0 +1,51 @@
+{
+  "name": "prismage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "web",
+    "cli"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "push:configure": "node scripts/configure-web-push.mjs",
+    "test:push:configure": "node --test scripts/configure-web-push.test.mjs",
+    "changelog:draft": "node scripts/changelog-draft.mjs",
+    "test:changelog:draft": "node --test scripts/changelog-draft.test.mjs",
+    "build": "npm run build -w server && npm run build -w web",
+    "test:cli:distribution": "npm run build -w web && node scripts/test-cli-distribution.mjs",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w web && npm run typecheck -w cli",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "db:generate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs generate --config server/drizzle.config.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local --import tsx server/src/db/migrate.ts",
+    "user:set-password": "node --env-file-if-exists=.env.local --import tsx server/src/db/set-password.ts",
+    "db:studio": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs studio --config server/drizzle.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.0",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^16.0.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.1.0"
+  }
+}

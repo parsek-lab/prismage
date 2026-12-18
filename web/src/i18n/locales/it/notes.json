@@ -1,0 +1,22 @@
+{
+  "task": "Attività: {{title}}",
+  "placeholder": "Scrivi una nota. È supportato il Markdown.",
+  "preview": "Anteprima",
+  "add": "Aggiungi nota",
+  "empty": "Ancora nessuna nota",
+  "editLabel": "Testo della nota",
+  "emptyDescription": "Scrivi la prima qui sopra.",
+  "confirmDeleteTitle": "Eliminare questa nota?",
+  "confirmDelete": "La nota viene rimossa dal progetto.",
+  "deleteAction": "Elimina nota",
+  "emptyFiltered": "Nessuna nota corrisponde ai filtri",
+  "filters": {
+    "hideTaskItems": "Nascondi le note delle attività",
+    "search": "Cerca nelle note",
+    "author": "Autore",
+    "allAuthors": "Tutti gli autori"
+  },
+  "showMore": "Mostra di più",
+  "showLess": "Mostra meno",
+  "formattedContent": "Contenuto formattato"
+}

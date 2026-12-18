@@ -1,0 +1,616 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-area-dashboard: var(--area-dashboard);
+  --color-area-projects: var(--area-projects);
+  --color-area-tasks: var(--area-tasks);
+  --color-area-admin: var(--area-admin);
+  --color-section-tasks: var(--section-tasks);
+  --color-section-properties: var(--section-properties);
+  --color-section-assets: var(--section-assets);
+  --color-section-notes: var(--section-notes);
+  --color-status-planned: var(--status-planned);
+  --color-status-planned-bg: var(--status-planned-bg);
+  --color-status-active: var(--status-active);
+  --color-status-active-bg: var(--status-active-bg);
+  --color-status-on-hold: var(--status-on-hold);
+  --color-status-on-hold-bg: var(--status-on-hold-bg);
+  --color-status-done: var(--status-done);
+  --color-status-done-bg: var(--status-done-bg);
+  --color-status-archived: var(--status-archived);
+  --color-status-archived-bg: var(--status-archived-bg);
+  --color-task-status-todo: var(--task-status-todo);
+  --color-task-status-todo-bg: var(--task-status-todo-bg);
+  --color-task-status-doing: var(--task-status-doing);
+  --color-task-status-doing-bg: var(--task-status-doing-bg);
+  --color-task-status-done: var(--task-status-done);
+  --color-task-status-done-bg: var(--task-status-done-bg);
+  --color-task-status-archived: var(--task-status-archived);
+  --color-task-status-archived-bg: var(--task-status-archived-bg);
+  --color-task-status-blocked: var(--task-status-blocked);
+  --color-task-status-blocked-bg: var(--task-status-blocked-bg);
+}
+
+:root {
+  --background: oklch(0.985 0.004 258);
+  --foreground: oklch(0.21 0.045 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.045 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.045 262);
+  --primary: oklch(0.46 0.22 278);
+  --primary-foreground: oklch(0.985 0.004 258);
+  --secondary: oklch(0.955 0.012 258);
+  --secondary-foreground: oklch(0.26 0.05 262);
+  --muted: oklch(0.955 0.012 258);
+  --muted-foreground: oklch(0.5 0.03 258);
+  --accent: oklch(0.95 0.03 215);
+  --accent-foreground: oklch(0.26 0.05 250);
+  --destructive: oklch(0.53 0.2 25);
+  --border: oklch(0.91 0.012 258);
+  --input: oklch(0.65 0.025 258);
+  --ring: oklch(0.58 0.18 255);
+  --chart-1: oklch(0.67 0.15 62);
+  --chart-2: oklch(0.64 0.16 152);
+  --chart-3: oklch(0.62 0.105 212);
+  --chart-4: oklch(0.56 0.2 258);
+  --chart-5: oklch(0.56 0.24 308);
+  --sidebar: oklch(0.97 0.008 258);
+  --sidebar-foreground: oklch(0.21 0.045 262);
+  --sidebar-primary: oklch(0.46 0.22 278);
+  --sidebar-primary-foreground: oklch(0.985 0.004 258);
+  --sidebar-accent: oklch(0.93 0.03 215);
+  --sidebar-accent-foreground: oklch(0.26 0.05 250);
+  --sidebar-border: oklch(0.91 0.012 258);
+  --sidebar-ring: oklch(0.58 0.18 255);
+  --radius: 0; /* square corners everywhere (maintainer review) */
+  /* Brand gradients (identical in both themes; usage rules in README.md) */
+  --spectrum: linear-gradient(90deg, #ffbb08, #06fc83, #02e9f8, #3590fb, #c65cf3);
+  --prism-edge: linear-gradient(135deg, #01d6fd, #3c7bfa 45%, #894cfb 75%, #cd42f9);
+  /* Location identifiers: a border plus a faint background tint (see --tint), never text. */
+  --area-dashboard: #477b80;
+  --area-projects: #706893;
+  --area-tasks: #6b783f;
+  --area-admin: #906378;
+  --section-tasks: #577c9c;
+  --section-properties: #836582;
+  --section-assets: #577d68;
+  --section-notes: #9a6b51;
+  /* Background tint strength of area headers and project panels (share of the location colour). */
+  --tint: 12%;
+  --tint-active: 20%;
+  --status-planned: oklch(0.48 0.17 258);
+  --status-planned-bg: oklch(0.95 0.022 258);
+  --status-active: oklch(0.47 0.11 155);
+  --status-active-bg: oklch(0.95 0.05 155);
+  --status-on-hold: oklch(0.5 0.11 62);
+  --status-on-hold-bg: oklch(0.96 0.035 80);
+  --status-done: oklch(0.48 0.2 305);
+  --status-done-bg: oklch(0.95 0.026 305);
+  --status-archived: oklch(0.48 0.02 258);
+  --status-archived-bg: oklch(0.94 0.008 258);
+  /* Task statuses: todo red, doing yellow, blocked purple, done green, archived blue
+     (project statuses differ). */
+  --task-status-todo: oklch(0.5 0.19 27);
+  --task-status-todo-bg: oklch(0.95 0.03 27);
+  --task-status-doing: oklch(0.49 0.11 68);
+  --task-status-doing-bg: oklch(0.96 0.045 85);
+  --task-status-done: oklch(0.47 0.11 155);
+  --task-status-done-bg: oklch(0.95 0.05 155);
+  --task-status-archived: oklch(0.48 0.17 258);
+  --task-status-archived-bg: oklch(0.95 0.022 258);
+  --task-status-blocked: oklch(0.47 0.2 310);
+  --task-status-blocked-bg: oklch(0.95 0.03 310);
+}
+
+.dark {
+  --background: oklch(0.18 0.045 258);
+  --foreground: oklch(0.96 0.01 250);
+  --card: oklch(0.22 0.045 260);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.24 0.045 260);
+  --popover-foreground: oklch(0.96 0.01 250);
+  --primary: #4b8fff;
+  --primary-foreground: oklch(0.18 0.045 258);
+  --secondary: oklch(0.28 0.045 262);
+  --secondary-foreground: oklch(0.96 0.01 250);
+  --muted: oklch(0.27 0.04 262);
+  --muted-foreground: oklch(0.73 0.03 255);
+  --accent: oklch(0.3 0.06 265);
+  --accent-foreground: oklch(0.96 0.01 250);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(0.3 0.04 262);
+  --input: oklch(0.52 0.045 262);
+  --ring: oklch(0.75 0.14 225);
+  --chart-1: oklch(0.83 0.16 80);
+  --chart-2: oklch(0.8 0.19 152);
+  --chart-3: oklch(0.84 0.14 205);
+  --chart-4: oklch(0.68 0.17 255);
+  --chart-5: oklch(0.7 0.21 314);
+  --sidebar: oklch(0.2 0.045 259);
+  --sidebar-foreground: oklch(0.96 0.01 250);
+  --sidebar-primary: #4b8fff;
+  --sidebar-primary-foreground: oklch(0.18 0.045 258);
+  --sidebar-accent: oklch(0.3 0.06 265);
+  --sidebar-accent-foreground: oklch(0.96 0.01 250);
+  --sidebar-border: oklch(0.3 0.04 262);
+  --sidebar-ring: oklch(0.75 0.14 225);
+  --area-dashboard: #7dabad;
+  --area-projects: #a59ac2;
+  --area-tasks: #a2ad76;
+  --area-admin: #bc94a8;
+  --section-tasks: #88a6c1;
+  --section-properties: #b294b1;
+  --section-assets: #87ac96;
+  --section-notes: #c39a7e;
+  --tint: 12%;
+  --tint-active: 20%;
+  --status-planned: oklch(0.8 0.1 250);
+  --status-planned-bg: oklch(0.3 0.07 258);
+  --status-active: oklch(0.85 0.15 155);
+  --status-active-bg: oklch(0.3 0.06 160);
+  --status-on-hold: oklch(0.86 0.13 80);
+  --status-on-hold-bg: oklch(0.31 0.05 70);
+  --status-done: oklch(0.82 0.12 310);
+  --status-done-bg: oklch(0.3 0.08 305);
+  --status-archived: oklch(0.75 0.02 258);
+  --status-archived-bg: oklch(0.28 0.02 258);
+  --task-status-todo: oklch(0.84 0.14 25);
+  --task-status-todo-bg: oklch(0.32 0.07 25);
+  --task-status-doing: oklch(0.87 0.14 85);
+  --task-status-doing-bg: oklch(0.32 0.06 75);
+  --task-status-done: oklch(0.85 0.15 155);
+  --task-status-done-bg: oklch(0.3 0.06 160);
+  --task-status-archived: oklch(0.8 0.1 250);
+  --task-status-archived-bg: oklch(0.3 0.07 258);
+  --task-status-blocked: oklch(0.83 0.12 310);
+  --task-status-blocked-bg: oklch(0.3 0.08 310);
+}
+
+/* Sgajo: a dark-type theme (the `dark` class still applies) on violet, cyan and yellow.
+   Cyan marks primary actions, links and focus; yellow marks highlights; violet builds surfaces. */
+[data-theme='sgajo'] {
+  --background: #2b2640;
+  --foreground: #f1edfa;
+  --card: #352f4d;
+  --card-foreground: #f1edfa;
+  --popover: #3b3558;
+  --popover-foreground: #f1edfa;
+  --primary: #2fd0e6;
+  --primary-foreground: #1a1530;
+  --secondary: #40395f;
+  --secondary-foreground: #f1edfa;
+  --muted: #38324f;
+  --muted-foreground: #bdb5d6;
+  --accent: #463f6d;
+  --accent-foreground: #ffdc6b;
+  --destructive: #ff8a9c;
+  --border: #4d4575;
+  --input: #8076ae;
+  --ring: #5fdcee;
+  --chart-1: #ffd23f;
+  --chart-2: #5fe0a0;
+  --chart-3: #3cd6ec;
+  --chart-4: #7a9cff;
+  --chart-5: #c58cf5;
+  --sidebar: #322c49;
+  --sidebar-foreground: #f1edfa;
+  --sidebar-primary: #2fd0e6;
+  --sidebar-primary-foreground: #1a1530;
+  --sidebar-accent: #463f6d;
+  --sidebar-accent-foreground: #ffdc6b;
+  --sidebar-border: #4d4575;
+  --sidebar-ring: #5fdcee;
+  --area-dashboard: #6fc9d6;
+  --area-projects: #b09cf0;
+  --area-tasks: #9cc05c;
+  --area-admin: #e68fb5;
+  --section-tasks: #74a6ee;
+  --section-properties: #c487dc;
+  --section-assets: #5ec394;
+  --section-notes: #f0a06a;
+  --tint: 12%;
+  --tint-active: 20%;
+  --status-planned: oklch(0.8 0.1 250);
+  --status-planned-bg: oklch(0.3 0.07 258);
+  --status-active: oklch(0.85 0.15 155);
+  --status-active-bg: oklch(0.3 0.06 160);
+  --status-on-hold: #ffd23f;
+  --status-on-hold-bg: oklch(0.31 0.05 70);
+  --status-done: oklch(0.82 0.12 310);
+  --status-done-bg: oklch(0.3 0.08 305);
+  --status-archived: oklch(0.78 0.03 300);
+  --status-archived-bg: oklch(0.3 0.03 300);
+  --task-status-todo: #ff9aa2;
+  --task-status-todo-bg: #4a2b3a;
+  --task-status-doing: #ffd23f;
+  --task-status-doing-bg: #4a4128;
+  --task-status-done: #5fe0a0;
+  --task-status-done-bg: #2c4840;
+  --task-status-archived: #93b4ff;
+  --task-status-archived-bg: #303654;
+  --task-status-blocked: #e3a6ff;
+  --task-status-blocked-bg: #4b2f63;
+}
+
+/* Sgajo: the vendored destructive fill (20% of the colour over a lighter violet surface) drops
+   below AA, so it is opaque: 10% (12% on hover) of the colour over the card surface. */
+[data-theme='sgajo'] [data-slot='button'][data-variant='destructive'],
+[data-theme='sgajo'] [data-slot='badge'][data-variant='destructive'] {
+  background-color: color-mix(in srgb, var(--destructive) 10%, var(--card));
+}
+[data-theme='sgajo'] [data-slot='button'][data-variant='destructive']:hover {
+  background-color: color-mix(in srgb, var(--destructive) 12%, var(--card));
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Native buttons share the pointer cursor across the application. */
+button {
+  cursor: pointer;
+}
+
+/* Flat surfaces: 1 px border, no ring/shadow/blur (design system, maintainer direction).
+   Deliberately unlayered: layered utilities (shadow-md, ring-1, backdrop-blur) lose to unlayered CSS. */
+[data-slot='card'],
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='sheet-content'],
+[data-slot='popover-content'],
+[data-slot='select-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='dropdown-menu-sub-content'] {
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+[data-slot='dialog-overlay'],
+[data-slot='alert-dialog-overlay'],
+[data-slot='sheet-overlay'] {
+  backdrop-filter: none;
+}
+
+/* Motion: opacity and color only, at most 150 ms. Neutralize tw-animate zoom/slide offsets
+   (unlayered, so it beats the layered utilities) and honor reduced motion. */
+[data-slot] {
+  --tw-enter-scale: 1;
+  --tw-exit-scale: 1;
+  --tw-enter-translate-x: 0;
+  --tw-enter-translate-y: 0;
+  --tw-exit-translate-x: 0;
+  --tw-exit-translate-y: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The blue primary needs 90% (not the vendored 80%) to preserve AA button text on hover. */
+.dark [data-slot='button'][data-variant='default']:hover {
+  background-color: color-mix(in srgb, var(--primary) 90%, var(--background));
+}
+
+/* Location tints: the area/section colour mixed into the page background. The border colour
+   stays the identifier; the tint only makes it visible. Strengths are the --tint tokens. */
+.page-header[data-area='dashboard'] {
+  --location: var(--area-dashboard);
+}
+.page-header[data-area='projects'] {
+  --location: var(--area-projects);
+}
+.page-header[data-area='tasks'] {
+  --location: var(--area-tasks);
+}
+.page-header[data-area='admin'] {
+  --location: var(--area-admin);
+}
+.page-header[data-area] {
+  background: color-mix(in srgb, var(--location) var(--tint), var(--background));
+}
+[data-section='tasks'] {
+  --location: var(--section-tasks);
+}
+[data-section='properties'] {
+  --location: var(--section-properties);
+}
+[data-section='assets'] {
+  --location: var(--section-assets);
+}
+[data-section='notes'] {
+  --location: var(--section-notes);
+}
+.project-panel {
+  background: color-mix(in srgb, var(--location) var(--tint), var(--background));
+}
+/* Tables keep their own surface inside a tinted panel. */
+.project-panel [data-slot='table-container'] {
+  background: var(--card);
+}
+
+/* Project tabs: neutral text, a stronger tint on the active tab, the section border below it. */
+.project-tab::after {
+  display: none;
+}
+.project-tab[data-state='active'] {
+  background: color-mix(in srgb, var(--location) var(--tint-active), var(--background));
+  color: var(--foreground);
+}
+/* Override the vendored dark line variant's transparent active border. */
+.project-tab[data-state='active'][data-section='tasks'] {
+  border-bottom-color: var(--section-tasks);
+}
+.project-tab[data-state='active'][data-section='properties'] {
+  border-bottom-color: var(--section-properties);
+}
+.project-tab[data-state='active'][data-section='assets'] {
+  border-bottom-color: var(--section-assets);
+}
+.project-tab[data-state='active'][data-section='notes'] {
+  border-bottom-color: var(--section-notes);
+}
+@media (width < 40rem) {
+  .properties-table thead {
+    display: none;
+  }
+  .properties-table tbody,
+  .properties-table tr,
+  .properties-table td {
+    display: block;
+    width: 100%;
+  }
+  .properties-table td:not(:last-child) {
+    padding-bottom: 0;
+  }
+}
+
+/* Rendered Markdown (notes, task descriptions): restores the structure preflight removes.
+   No typography plugin. */
+.markdown {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  overflow-wrap: anywhere;
+}
+.markdown h1,
+.markdown h2 {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: 600;
+}
+.markdown h3,
+.markdown h4 {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-weight: 600;
+}
+.markdown ul {
+  list-style: disc;
+  padding-left: calc(var(--spacing) * 5);
+}
+.markdown ol {
+  list-style: decimal;
+  padding-left: calc(var(--spacing) * 5);
+}
+.markdown code {
+  font-family: var(--font-mono);
+  background: var(--muted);
+  padding-inline: calc(var(--spacing) * 1);
+}
+.markdown pre {
+  overflow-x: auto;
+}
+.markdown .mention {
+  color: var(--primary);
+  font-weight: 500;
+}
+.markdown a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.markdown img {
+  max-width: 100%;
+  height: auto;
+}
+.markdown table {
+  border-collapse: collapse;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: 0.35em 0.7em;
+  /* Override the inherited `anywhere`: normal words keep their whole letters and the table
+     grows to its longest word, then scrolls inside .markdown-table instead of breaking words. */
+  overflow-wrap: break-word;
+}
+
+/* Rendered GFM tables scroll horizontally inside this block, never past the page or dialog. */
+.markdown-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Shared Markdown preview: palette from the mdreader light/dark themes (WCAG AA on --md-bg). */
+.md-preview {
+  --md-bg: #fff;
+  --md-fg: #1f2328;
+  --md-mut: #57606a;
+  --md-bd: #d0d7de;
+  --md-code: #f6f8fa;
+  --md-link: #0969da;
+  --md-h: #0550ae;
+  --md-th: #eaeef2;
+  --md-quote: #8250df;
+  --md-ic: #cf222e;
+  background: var(--md-bg);
+  color: var(--md-fg);
+  border: 1px solid var(--md-bd);
+  border-radius: var(--radius-md);
+  padding: calc(var(--spacing) * 4);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  /* Inside a dialog this block is a grid item: without this its intrinsic table width would
+     widen the whole dialog and scroll it sideways instead of the table's own wrapper. */
+  min-width: 0;
+}
+.dark .md-preview {
+  --md-bg: #0d1117;
+  --md-fg: #e6edf3;
+  --md-mut: #8d96a0;
+  --md-bd: #30363d;
+  --md-code: #161b22;
+  --md-link: #58a6ff;
+  --md-h: #79c0ff;
+  --md-th: #1f2a3a;
+  --md-quote: #bc8cff;
+  --md-ic: #ff7b72;
+}
+.md-preview > * + * {
+  margin-top: calc(var(--spacing) * 3);
+}
+.md-preview h1,
+.md-preview h2,
+.md-preview h3,
+.md-preview h4,
+.md-preview h5,
+.md-preview h6 {
+  color: var(--md-h);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.md-preview h1 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--md-bd);
+  padding-bottom: 0.3em;
+}
+.md-preview h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--md-bd);
+  padding-bottom: 0.3em;
+}
+.md-preview h3 {
+  font-size: 1.1rem;
+}
+.md-preview ul {
+  list-style: disc;
+  padding-left: calc(var(--spacing) * 6);
+}
+.md-preview ol {
+  list-style: decimal;
+  padding-left: calc(var(--spacing) * 6);
+}
+.md-preview a {
+  color: var(--md-link);
+  text-decoration: underline;
+}
+.md-preview .mention {
+  color: var(--md-link);
+  font-weight: 500;
+}
+.md-preview a:focus-visible {
+  outline: 2px solid var(--md-link);
+  outline-offset: 2px;
+}
+.md-preview code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--md-code);
+  color: var(--md-ic);
+  border-radius: var(--radius-sm);
+  padding: 0.15em 0.35em;
+}
+.md-preview pre {
+  background: var(--md-code);
+  border: 1px solid var(--md-bd);
+  border-radius: var(--radius-md);
+  padding: calc(var(--spacing) * 3);
+  overflow-x: auto;
+}
+.md-preview pre code {
+  background: none;
+  color: var(--md-fg);
+  padding: 0;
+}
+.md-preview blockquote {
+  border-left: 4px solid var(--md-quote);
+  color: var(--md-mut);
+  padding-left: calc(var(--spacing) * 3);
+}
+.md-preview hr {
+  border-color: var(--md-bd);
+}
+.md-preview img {
+  max-width: 100%;
+  height: auto;
+}
+.md-preview table {
+  border-collapse: collapse;
+}
+.md-preview th,
+.md-preview td {
+  border: 1px solid var(--md-bd);
+  padding: 0.35em 0.7em;
+  overflow-wrap: break-word;
+}
+.md-preview th {
+  background: var(--md-th);
+  text-align: left;
+}

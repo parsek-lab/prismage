@@ -1,0 +1,9 @@
+{
+  "title": "Impostazioni di caricamento",
+  "maxBytes": "Dimensione massima del file (byte)",
+  "maxBytesHelp": "Inserisci un intero da 1 a 5.368.709.120 byte. I limiti valgono per i nuovi token e per il completamento del caricamento.",
+  "allowedTypes": "Tipi di contenuto consentiti",
+  "allowedTypesHelp": "Deseleziona tutti i tipi per disabilitare i caricamenti. I metadati MIME archiviati non sono una validazione del contenuto.",
+  "save": "Salva impostazioni",
+  "saved": "Impostazioni di caricamento salvate."
+}

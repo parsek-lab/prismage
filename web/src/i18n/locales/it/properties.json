@@ -1,0 +1,36 @@
+{
+  "title": "Proprietà",
+  "new": "Nuova proprietà",
+  "create": "Aggiungi proprietà",
+  "edit": "Modifica",
+  "editProperty": "Modifica {{key}}",
+  "copyValue": "Copia il valore di {{key}}",
+  "delete": "Elimina",
+  "empty": "Ancora nessuna proprietà",
+  "emptyFiltered": "Nessuna proprietà corrisponde ai filtri",
+  "fields": {
+    "key": "Chiave",
+    "value": "Valore",
+    "tags": "Tag"
+  },
+  "tagFilter": "Filtra per tag",
+  "allTags": "Tutti",
+  "values_one": "{{count}} valore",
+  "values_many": "{{count}} di valori",
+  "values_other": "{{count}} valori",
+  "tagPlaceholder": "Aggiungi un tag",
+  "addTag": "Aggiungi",
+  "removeTag": "Rimuovi il tag {{tag}}",
+  "suggestedKeys": "Chiavi in uso",
+  "suggestedTags": "Tag in uso",
+  "confirmDelete": "Questo valore viene rimosso dal progetto.",
+  "form": {
+    "edit": "Modifica proprietà"
+  },
+  "emptyDescription": "Aggiungi la prima.",
+  "confirmDeleteTitle": "Eliminare {{key}}?",
+  "deleteAction": "Elimina proprietà",
+  "filters": {
+    "search": "Cerca in chiavi e valori"
+  }
+}

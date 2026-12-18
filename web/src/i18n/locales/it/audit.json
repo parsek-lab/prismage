@@ -1,0 +1,22 @@
+{
+  "title": "Audit",
+  "filters": {
+    "actor": "Autore",
+    "action": "Azione",
+    "from": "Da",
+    "to": "A",
+    "any": "Qualsiasi",
+    "apply": "Applica"
+  },
+  "columns": {
+    "time": "Ora",
+    "actor": "Autore",
+    "action": "Azione",
+    "resource": "Risorsa",
+    "meta": "Dettagli"
+  },
+  "system": "Sistema",
+  "empty": "Nessun evento di audit corrisponde a questi filtri",
+  "limit": "Mostrati gli ultimi {{count}} eventi. Restringi i filtri per vedere quelli più vecchi.",
+  "details": "Dettagli"
+}

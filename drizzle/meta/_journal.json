@@ -1,0 +1,300 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793915450717,
+      "tag": "0000_tidy_skin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793923168278,
+      "tag": "0001_reflective_crusher_hogan",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793924208544,
+      "tag": "0002_slippery_black_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793926067675,
+      "tag": "0003_clammy_firedrake",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793928427122,
+      "tag": "0004_tense_lethal_legion",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793931887027,
+      "tag": "0005_rich_carlie_cooper",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793932262937,
+      "tag": "0006_pretty_magma",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793933783756,
+      "tag": "0007_workable_mongu",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793934404873,
+      "tag": "0008_last_vanisher",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793964501592,
+      "tag": "0009_fancy_namor",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793965271336,
+      "tag": "0010_many_omega_red",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793967197427,
+      "tag": "0011_align_project_member_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793989868528,
+      "tag": "0012_dizzy_silver_samurai",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793993063009,
+      "tag": "0013_smart_ben_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793993622132,
+      "tag": "0014_left_madelyne_pryor",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1794001170970,
+      "tag": "0015_tense_magma",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794002023975,
+      "tag": "0016_deep_aaron_stack",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1794003547722,
+      "tag": "0017_dizzy_dexter_bennett",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794007116421,
+      "tag": "0018_dusty_steve_rogers",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1794008913459,
+      "tag": "0019_absurd_wolf_cub",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1794009651237,
+      "tag": "0020_normal_serpent_society",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1794102076736,
+      "tag": "0021_stiff_sue_storm",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1794141751090,
+      "tag": "0022_tricky_blackheart",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794159291621,
+      "tag": "0023_stiff_kitty_pryde",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794159292621,
+      "tag": "0024_foamy_slyde",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1794159293621,
+      "tag": "0025_wild_triton",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794159294621,
+      "tag": "0026_red_bullseye",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1794162870839,
+      "tag": "0027_task_assets_same_project",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1794164928771,
+      "tag": "0028_private_teams",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1794167214115,
+      "tag": "0029_private_team_reserved_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1794175458285,
+      "tag": "0030_private_team_write_level",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1794177597289,
+      "tag": "0031_mention_notification",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1794177616366,
+      "tag": "0032_task_owned_assets",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1794232294836,
+      "tag": "0033_milky_the_hood",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1794356570494,
+      "tag": "0034_task_parent",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1794441405517,
+      "tag": "0035_task_duration",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1794451016502,
+      "tag": "0036_task_archived",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1794517757387,
+      "tag": "0037_push_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1794596950830,
+      "tag": "0038_task_note_added",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1794630665252,
+      "tag": "0039_service_identities",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1794767427392,
+      "tag": "0040_flashy_sharon_carter",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1794781599980,
+      "tag": "0041_purple_robbie_robertson",
+      "breakpoints": true
+    }
+  ]
+}

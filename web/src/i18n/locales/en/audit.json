@@ -1,0 +1,22 @@
+{
+  "title": "Audit",
+  "filters": {
+    "actor": "Actor",
+    "action": "Action",
+    "from": "From",
+    "to": "To",
+    "any": "Any",
+    "apply": "Apply"
+  },
+  "columns": {
+    "time": "Time",
+    "actor": "Actor",
+    "action": "Action",
+    "resource": "Resource",
+    "meta": "Details"
+  },
+  "system": "System",
+  "empty": "No audit events match these filters",
+  "limit": "Showing the newest {{count}} events. Narrow the filters to see older ones.",
+  "details": "Details"
+}

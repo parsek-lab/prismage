@@ -1,0 +1,112 @@
+{
+  "menu": "Notifications",
+  "enableHeader": "Enable push notifications",
+  "title": "Notification settings",
+  "description": "Choose which events reach you here and on each enrolled device. The in-app notification bell keeps working even when push notifications are off.",
+  "account": {
+    "title": "Push notifications",
+    "label": "Push notifications",
+    "description": "This is an account-wide choice, shared by every enrolled device. Saving it never asks for browser permission.",
+    "help": "Turning this on allows push delivery. It does not enroll this device by itself.",
+    "noDevice": "Push notifications are on for your account, but no device is enrolled yet. Enable notifications on this device below."
+  },
+  "types": {
+    "title": "Notification types",
+    "description": "Account-wide choices, applied to every enrolled device.",
+    "legend": "Notification types",
+    "task_assigned": {
+      "label": "Task assigned to me",
+      "description": "Someone assigns a task to you."
+    },
+    "project_shared": {
+      "label": "Project shared with me",
+      "description": "You gain access to a project or your access level changes."
+    },
+    "note_mentioned": {
+      "label": "Mentioned in a note",
+      "description": "Someone mentions you in a note."
+    },
+    "task_mentioned": {
+      "label": "Mentioned in a task",
+      "description": "Someone mentions you in a task description."
+    },
+    "task_note_added": {
+      "label": "New notes on subscribed tasks",
+      "description": "Someone adds a note to a task you are subscribed to. Push delivery is off by default."
+    },
+    "task_status_changed": {
+      "label": "Task status changes",
+      "description": "A task you are subscribed to changes status."
+    }
+  },
+  "device": {
+    "title": "This device",
+    "chromeOnly": "Push notifications currently support Google Chrome only.",
+    "description": "Enrollment applies to this browser profile or Home Screen installation and to the current sign-in session.",
+    "lockScreen": "Lock-screen and system notifications show \"Prismage\" and the event type when available, never names, titles or task, note or project contents.",
+    "unsupportedTitle": "Notifications are not available here",
+    "unsupported": "This browser does not expose Web Push. You can keep using the in-app notifications.",
+    "insecure": "Notifications need a secure HTTPS connection. Open Prismage over HTTPS to enable them.",
+    "install": "On iPhone and iPad, add Prismage to the Home Screen (Share, then Add to Home Screen) and open it from there. Web Push needs iOS or iPadOS 16.4 or later.",
+    "deniedTitle": "Browser permission is blocked",
+    "deniedHelp": "Notifications are blocked for this site. Allow them in the browser or system settings for this site, then reload this page. Prismage will not ask again on its own.",
+    "notEnrolled": "This device is not enrolled.",
+    "grantedNotEnrolled": "Browser permission is granted, but this device is not enrolled on the server yet. Enrollment succeeds only after the server saves it.",
+    "active": "This device is enrolled.",
+    "enable": "Enable on this device",
+    "enabling": "Enabling…",
+    "disable": "Disable on this device",
+    "permissionHint": "The browser asks for permission only after you press the button.",
+    "workerFailed": "The notification worker could not be prepared. Reload the page to try again.",
+    "stale": "This device is no longer enrolled. Enable it again if you want notifications here.",
+    "missingSubscription": "This sign-in session already has an enrolled device, but this browser has no subscription. Enable it again to restore notifications here."
+  },
+  "devices": {
+    "title": "Enrolled devices",
+    "description": "Devices stay enrolled while their sign-in session is valid, up to 30 days after the last check. Other sessions are listed here and can be removed one by one.",
+    "empty": "No device is enrolled.",
+    "unnamed": "Unnamed device",
+    "current": "This device",
+    "lastConfirmed": "Last checked {{date}}",
+    "revoke": "Remove",
+    "revokeFor": "Remove device {{name}}",
+    "columns": {
+      "device": "Device",
+      "state": "State",
+      "lastConfirmed": "Last checked",
+      "actions": "Actions"
+    },
+    "states": {
+      "active": "Active",
+      "revoked": "Revoked",
+      "expired": "Expired"
+    }
+  },
+  "server": {
+    "disabled": "Push delivery is not enabled on this server.",
+    "configuration": "Push delivery is not configured on this server.",
+    "scheduler_unverified": "Push delivery has not run on this server yet.",
+    "scheduler_stale": "Push delivery has not run on this server recently.",
+    "pauseNote": "You can still change the notification types and turn push notifications off."
+  },
+  "errors": {
+    "browser": {
+      "worker": "The notification worker could not become active ({{code}}). Reload the page and try again.",
+      "permission": "The browser could not complete notification permission ({{code}}). Check this site's notification permissions.",
+      "subscription": "The browser could not create a push subscription ({{code}}), before contacting Prismage. Check browser support and whether your network, VPN or browser policy blocks push services.",
+      "payload": "The browser returned an invalid push subscription ({{code}}). No device was enrolled. Reload the page and try again."
+    },
+    "conflict": "Your notification settings changed in another tab or device. Review the current values and try again."
+  },
+  "worker": {
+    "title": "Prismage",
+    "body": "New activity is available",
+    "events": {
+      "task_assigned": "Task assigned to you",
+      "project_shared": "Project shared with you",
+      "note_mentioned": "Mention in a note",
+      "task_mentioned": "Mention in a task",
+      "task_status_changed": "Followed task status changed"
+    }
+  }
+}

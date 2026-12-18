@@ -1,0 +1,1 @@
+ALTER TYPE "public"."theme_setting" ADD VALUE 'sgajo' BEFORE 'system';
