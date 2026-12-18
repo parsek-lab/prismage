@@ -5,7 +5,7 @@
     "api/index.js": { "includeFiles": "server/dist/**" }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/api/:path*", "destination": "https://prismage-backend.terotero.it/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
